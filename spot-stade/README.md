@@ -48,3 +48,29 @@ python3 fond2.py
 python3 musique.py musique2.wav musique2.json
 OVERLAY=overlay2.html FOND=fond2.mp4 node render.js ../zexpert-spot-stade-v2-30s.mp4 musique2.wav
 ```
+
+---
+
+# Version 3 — `zexpert-spot-stade-v3-45s.mp4` (45 s, construite pour vendre)
+
+Accroche → problème → solution → méthode → preuves → appel à l'action.
+
+| Temps | Plan | Message |
+|---|---|---|
+| 0–3,75 s | Montage de la place | « C'est la mi-temps ! » |
+| 3,75–6,6 s | Piédestal (break musical) | « Stanislas a un message pour vous… » |
+| 6,6–9,4 s | Il pointe du doigt | « VOUS ! Un projet immobilier ? » |
+| 9,4–15 s | Place en noir et blanc | « Seul face aux banques ? » + 3 problèmes |
+| 15–18,75 s | Il descend du piédestal | « Pas de panique… Z'Expert s'occupe de tout ! » |
+| 18,75–28,1 s | Il traverse la place, l'Arc, les grilles | « On compare +20 banques », « On négocie votre taux & votre assurance », « On gère tout jusqu'à la signature » |
+| 28,1–33,75 s | Place en haute définition | 150+ dossiers · 48h · 0 € · ★★★★★ |
+| 33,75–37,5 s | Gros plan | « Le meilleur taux, c'est notre but ! » |
+| 37,5–45 s | Signature | Logo, étude gratuite, téléphone, **QR code qui lance l'appel**, mentions légales |
+
+```bash
+cd spot-stade/src
+python3 fond3.py
+python3 musique.py musique3.wav musique3.json
+OVERLAY=overlay3.html FOND=fond3.mp4 node render.js ../zexpert-spot-stade-v3-45s.mp4 musique3.wav
+```
+Le QR code (`src/qr_appel.png`) compose le 06 33 67 72 45 ; il peut pointer vers le site à la place.
