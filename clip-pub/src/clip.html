@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Z'Expert — Clip 45s</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;1,600&family=Lato:wght@300;400;700&display=block" rel="stylesheet">
+<style>
+  :root{ --teal:#109DBB; --teal2:#7DDAEE; --gold:#F4D44D; --navy:#08101E; --navy2:#0E1C30; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--navy)}
+  body{font-family:'Lato',sans-serif;color:#fff}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;
+    background:radial-gradient(ellipse at 30% 40%, #12284A 0%, var(--navy) 65%)}
+  .scene{position:absolute;inset:0;opacity:0}
+  .a{opacity:0;will-change:transform,opacity}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .title{font-family:'Montserrat';font-weight:800;letter-spacing:.5px}
+  .kicker{font-family:'Montserrat';font-weight:600;font-size:26px;letter-spacing:8px;text-transform:uppercase;color:var(--gold)}
+  .gold{color:var(--gold)} .teal{color:var(--teal2)}
+
+  /* fine grain + vignette over everything */
+  #vignette{position:absolute;inset:0;pointer-events:none;z-index:50;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%)}
+  #bar{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--gold));z-index:60}
+
+  /* S1 hero */
+  #s1 .bg{position:absolute;inset:-4%;background:url(hero.jpg) center 60%/cover no-repeat}
+  #s1 .ov{position:absolute;inset:0;background:linear-gradient(to bottom, rgba(8,16,30,.55) 0%, rgba(8,16,30,.25) 40%, rgba(8,16,30,.85) 100%),
+      radial-gradient(ellipse at 20% 70%, rgba(16,100,130,.3), transparent 60%)}
+  #s1 .txt{position:absolute;left:140px;bottom:170px}
+  #s1 h1{font-size:96px;line-height:1.05}
+  #s1 .loc{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+  #s1 .loc .line{width:90px;height:3px;background:var(--gold)}
+
+  /* S2 problems */
+  #s2 .list{position:absolute;left:220px;top:50%;transform:translateY(-50%)}
+  #s2 .q{font-family:'Montserrat';font-weight:300;font-size:40px;color:#9FB3C8;margin-bottom:56px;letter-spacing:1px}
+  #s2 .row{display:flex;align-items:center;gap:36px;margin:30px 0;font-family:'Montserrat';font-weight:600;font-size:62px}
+  #s2 .x{width:74px;height:74px;border-radius:50%;border:2px solid rgba(255,120,120,.55);display:flex;align-items:center;justify-content:center;color:#FF8A8A;font-size:34px;flex:none}
+  #s2 .row span.s{position:relative}
+  #s2 .strike{position:absolute;left:0;top:54%;height:4px;background:rgba(255,138,138,.8);width:0}
+
+  /* S3 reveal */
+  #s3 .q{font-family:'Montserrat';font-weight:300;font-size:58px;letter-spacing:1px}
+  #s3 .q b{font-weight:800;color:var(--gold)}
+  .logo{position:relative;display:inline-block;font-family:'Montserrat';font-weight:800;color:#1FB0CF;letter-spacing:10px;line-height:1}
+  .logo .hl{position:absolute;left:-3%;height:26%;bottom:4%;background:var(--gold);transform:skewY(-1.5deg);transform-origin:left;z-index:0}
+  .logo .w{position:relative;z-index:1}
+  .logo .w{text-shadow:0 2px 0 rgba(8,16,30,.25)}
+  .tagline{font-family:'Montserrat';font-weight:600;font-style:italic;color:var(--teal2)}
+
+  /* S4 method */
+  #s4 .head{position:absolute;top:120px;width:100%;text-align:center}
+  #s4 .head h2{font-size:64px;margin-top:20px}
+  #s4 .cards{position:absolute;left:0;right:0;top:400px;display:flex;justify-content:center;gap:40px}
+  .card{width:390px;height:440px;border-radius:24px;padding:46px 36px;
+     background:linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+     border:1px solid rgba(125,218,238,.25);box-shadow:0 30px 60px rgba(0,0,0,.35);position:relative;overflow:hidden}
+  .card .n{position:absolute;right:28px;top:14px;font-family:'Montserrat';font-weight:800;font-size:110px;color:rgba(125,218,238,.09)}
+  .card .ic{width:96px;height:96px;border-radius:22px;background:rgba(16,157,187,.18);display:flex;align-items:center;justify-content:center;margin-bottom:38px}
+  .card h3{font-family:'Montserrat';font-weight:800;font-size:34px;line-height:1.15;margin-bottom:20px}
+  .card p{font-size:24px;line-height:1.5;color:#B8C7D6;font-weight:300}
+  .card .glow{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0}
+
+  /* S5 stats */
+  #s5 .stats{display:flex;gap:120px;margin-top:70px}
+  .stat{text-align:center;min-width:360px}
+  .stat .v{font-family:'Montserrat';font-weight:800;font-size:170px;line-height:1;color:#fff}
+  .stat .v small{font-size:110px;color:var(--gold)}
+  .stat .l{font-family:'Montserrat';font-weight:600;font-size:30px;letter-spacing:4px;text-transform:uppercase;color:var(--teal2);margin-top:22px}
+  .stat .sep{width:60px;height:3px;background:var(--gold);margin:26px auto 0}
+  #s5 .sub{font-size:32px;color:#B8C7D6;font-weight:300;margin-top:80px}
+
+  /* S6 review */
+  #s6 img{position:absolute;left:50%;top:52%;width:1500px;clip-path:inset(11.6% 5.2% 12% 5.2% round 22px);filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+  #s6 .k{position:absolute;top:90px;width:100%;text-align:center}
+
+  /* S7 CTA */
+  #s7 .badges{display:flex;gap:26px;margin-top:64px}
+  .badge{display:flex;align-items:center;gap:14px;padding:20px 34px;border-radius:60px;border:1px solid rgba(125,218,238,.35);background:rgba(16,157,187,.12);font-family:'Montserrat';font-weight:600;font-size:28px}
+  .badge i{width:12px;height:12px;border-radius:50%;background:var(--gold);display:block}
+  .cta{margin-top:64px;display:flex;align-items:center;gap:40px}
+  .btn{padding:30px 58px;border-radius:70px;background:var(--gold);color:var(--navy);font-family:'Montserrat';font-weight:800;font-size:36px;box-shadow:0 18px 40px rgba(244,212,77,.25)}
+  .phone{font-family:'Montserrat';font-weight:800;font-size:46px;letter-spacing:2px}
+  .legal{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:19px;line-height:1.6;color:#8193A8}
+  .legal b{color:#C9D5E2;font-weight:700}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- S1 : Nancy -->
+  <section class="scene" id="s1" data-in="0" data-out="5.6">
+    <div class="bg" id="heroBg"></div>
+    <div class="ov"></div>
+    <div class="txt">
+      <div class="loc a" data-in="0.6" data-fx="left"><div class="line"></div><div class="kicker">Nancy · Lorraine</div></div>
+      <h1 class="title a" data-in="1.2" data-fx="up">Votre projet immobilier</h1>
+      <h1 class="title a" data-in="1.9" data-fx="up">mérite <span class="gold">un expert.</span></h1>
+    </div>
+  </section>
+
+  <!-- S2 : problèmes -->
+  <section class="scene" id="s2" data-in="5.2" data-out="12.2">
+    <div class="list">
+      <div class="q a" data-in="5.7" data-fx="fade">Sans courtier, vous naviguez à l'aveugle…</div>
+      <div class="row a" data-in="6.4" data-fx="left"><div class="x">✕</div><span class="s">Trop de banques à comparer seul<i class="strike" data-at="9.9"></i></span></div>
+      <div class="row a" data-in="7.3" data-fx="left"><div class="x">✕</div><span class="s">Des taux et des frais opaques<i class="strike" data-at="10.2"></i></span></div>
+      <div class="row a" data-in="8.2" data-fx="left"><div class="x">✕</div><span class="s">Des dossiers refusés sans explication<i class="strike" data-at="10.5"></i></span></div>
+    </div>
+  </section>
+
+  <!-- S3 : révélation -->
+  <section class="scene center" id="s3" data-in="11.8" data-out="16.4">
+    <div class="q a" data-in="12.1" data-out="13.9" data-fx="up">Et si <b>un expert</b> s'en occupait pour vous ?</div>
+    <div style="position:absolute;inset:0" class="center">
+      <div class="logo a" data-in="14.0" data-fx="scale" style="font-size:150px">
+        <div class="hl" id="hl3"></div><div class="w"><span class="z">Z'</span>EXPERT</div>
+      </div>
+      <div class="tagline a" data-in="14.7" data-fx="up" style="font-size:44px;margin-top:26px">Accompagne vos financements</div>
+    </div>
+  </section>
+
+  <!-- S4 : méthode -->
+  <section class="scene" id="s4" data-in="16.0" data-out="25.4">
+    <div class="head">
+      <div class="kicker a" data-in="16.3" data-fx="fade">Une méthode claire</div>
+      <h2 class="title a" data-in="16.6" data-fx="up">Un expert à vos côtés, <span class="gold">de A à Z</span></h2>
+    </div>
+    <div class="cards">
+      <div class="card a" data-in="17.4" data-fx="up">
+        <div class="n">01</div>
+        <div class="ic"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#7DDAEE" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8 11h6M11 8v6"/></svg></div>
+        <h3>Analyse personnalisée</h3><p>Votre situation, votre capacité d'emprunt, votre profil.</p><i class="glow" data-at="17.9"></i>
+      </div>
+      <div class="card a" data-in="18.9" data-fx="up">
+        <div class="n">02</div>
+        <div class="ic"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#7DDAEE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg></div>
+        <h3>+20 banques partenaires</h3><p>Mises en concurrence pour trouver la meilleure offre.</p><i class="glow" data-at="19.4"></i>
+      </div>
+      <div class="card a" data-in="20.4" data-fx="up">
+        <div class="n">03</div>
+        <div class="ic"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#7DDAEE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <h3>Négociation du taux</h3><p>Taux, assurance emprunteur, frais : chaque levier optimisé.</p><i class="glow" data-at="20.9"></i>
+      </div>
+      <div class="card a" data-in="21.9" data-fx="up">
+        <div class="n">04</div>
+        <div class="ic"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#7DDAEE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M18 5l2 2"/></svg></div>
+        <h3>Jusqu'à la remise des clés</h3><p>Un interlocuteur unique, de l'étude à la signature.</p><i class="glow" data-at="22.4"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 : chiffres -->
+  <section class="scene center" id="s5" data-in="25.0" data-out="32.4">
+    <div class="kicker a" data-in="25.4" data-fx="fade">Ils nous font confiance</div>
+    <div class="stats">
+      <div class="stat a" data-in="25.9" data-fx="up"><div class="v"><span class="cnt" data-to="150" data-t0="25.9" data-t1="28.2">0</span><small>+</small></div><div class="sep"></div><div class="l">Dossiers financés</div></div>
+      <div class="stat a" data-in="26.6" data-fx="up"><div class="v"><span class="cnt" data-to="48" data-t0="26.6" data-t1="28.6">0</span><small>h</small></div><div class="sep"></div><div class="l">Réponse garantie</div></div>
+      <div class="stat a" data-in="27.3" data-fx="up"><div class="v">0<small>€</small></div><div class="sep"></div><div class="l">Frais de courtage</div></div>
+    </div>
+    <div class="sub a" data-in="28.8" data-fx="fade">Le courtier est rémunéré par la banque. Pour vous, c'est <b class="gold">100% gratuit.</b></div>
+  </section>
+
+  <!-- S6 : avis -->
+  <section class="scene" id="s6" data-in="32.0" data-out="38.4">
+    <div class="k"><div class="kicker a" data-in="32.3" data-fx="fade">Avis vérifié ★★★★★</div></div>
+    <img id="avis" class="a" data-in="32.5" data-fx="none" src="avis.png" alt="">
+  </section>
+
+  <!-- S7 : CTA -->
+  <section class="scene center" id="s7" data-in="38.0" data-out="99">
+    <div class="logo a" data-in="38.3" data-fx="scale" style="font-size:120px">
+      <div class="hl" id="hl7"></div><div class="w"><span class="z">Z'</span>EXPERT</div>
+    </div>
+    <div class="tagline a" data-in="38.8" data-fx="up" style="font-size:38px;margin-top:18px">Courtier en crédit immobilier &amp; assurance emprunteur · Nancy</div>
+    <div class="badges">
+      <div class="badge a" data-in="39.4" data-fx="up"><i></i>Étude gratuite</div>
+      <div class="badge a" data-in="39.6" data-fx="up"><i></i>Réponse sous 48h</div>
+      <div class="badge a" data-in="39.8" data-fx="up"><i></i>Sans engagement</div>
+    </div>
+    <div class="cta a" data-in="40.4" data-fx="up">
+      <div class="btn" id="btn">Être rappelé sous 48h</div>
+      <div class="phone">06 33 67 72 45</div>
+    </div>
+    <div class="legal a" data-in="41.0" data-fx="fade">
+      <b>Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</b><br>
+      SARL Z EXPERT — RCS Nancy 952 463 263 — ORIAS n° 24003114 — Courtier en opérations de banque et services de paiement (COBSP)
+    </div>
+  </section>
+
+  <div id="vignette"></div>
+  <div id="bar"></div>
+</div>
+
+<script>
+const DUR = 45;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};          // easeOutCubic
+const inout=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const prog=(t,a,d)=>clamp((t-a)/d);
+
+const scenes=[...document.querySelectorAll('.scene')];
+const items=[...document.querySelectorAll('.a')];
+
+function render(t){
+  // scenes: crossfade 0.5s
+  scenes.forEach(s=>{
+    const a=+s.dataset.in,b=+s.dataset.out;
+    let o = (a===0?1:inout(prog(t,a,.5))) * (1-inout(prog(t,b-.5,.5)));
+    s.style.opacity=o;
+    s.style.visibility=o<=0?'hidden':'visible';
+  });
+
+  items.forEach(el=>{
+    const a=+el.dataset.in, fx=el.dataset.fx||'up';
+    const out=el.dataset.out?+el.dataset.out:null;
+    const p=ease(prog(t,a,.9));
+    let o=p, tr='';
+    if(out!==null){ const q=inout(prog(t,out-.5,.5)); o*=1-q; if(fx==='up') tr+=`translateY(${-30*q}px) `; }
+    if(fx==='up') tr+=`translateY(${(1-p)*50}px)`;
+    if(fx==='left') tr+=`translateX(${(1-p)*-70}px)`;
+    if(fx==='scale') tr+=`scale(${.86+.14*p})`;
+    el.style.opacity=o;
+    el.style.filter = fx==='fade'||fx==='none' ? '' : `blur(${(1-p)*8}px)`;
+    if(fx!=='none') el.style.transform=tr;
+  });
+
+  // S1 Ken Burns
+  const kb=prog(t,0,6);
+  document.getElementById('heroBg').style.transform=`scale(${1.04+.10*kb}) translate(${-1.2*kb}%,${-0.8*kb}%)`;
+
+  // strike-through & glow lines
+  document.querySelectorAll('.strike').forEach(e=>e.style.width=(inout(prog(t,+e.dataset.at,.45))*100)+'%');
+  document.querySelectorAll('.glow').forEach(e=>e.style.width=(inout(prog(t,+e.dataset.at,1.0))*100)+'%');
+  // S2 rows dim when struck
+  document.querySelectorAll('#s2 .row').forEach(r=>{
+    const at=+r.querySelector('.strike').dataset.at;
+    r.style.color=`rgba(255,255,255,${1-.55*inout(prog(t,at,.45))})`;
+  });
+
+  // logo highlight bars
+  document.getElementById('hl3').style.width=(inout(prog(t,14.4,.7))*106)+'%';
+  document.getElementById('hl7').style.width=(inout(prog(t,38.7,.7))*106)+'%';
+
+  // counters
+  document.querySelectorAll('.cnt').forEach(e=>{
+    const v=Math.round(+e.dataset.to*ease(prog(t,+e.dataset.t0,+e.dataset.t1-+e.dataset.t0)));
+    e.textContent=v;
+  });
+
+  // S4 slow drift of cards
+  document.querySelector('#s4 .cards').style.transform=`translateX(${(1-prog(t,16,9.4))*30-15}px)`;
+
+  // review: slow push-in
+  const r=prog(t,32.3,6);
+  const ap=ease(prog(t,32.5,1.1));
+  document.getElementById('avis').style.transform=`translate(-50%,-50%) scale(${(0.9+0.1*ap)+0.05*r}) translateY(${(1-ap)*40}px)`;
+
+  // CTA button pulse
+  const pt=Math.max(0,t-41.5);
+  document.getElementById('btn').style.transform=`scale(${1+0.03*Math.sin(pt*3.2)*clamp(pt)})`;
+
+  // progress bar
+  document.getElementById('bar').style.width=(t/DUR*100)+'%';
+  document.getElementById('bar').style.opacity= t>43.5 ? 1-prog(t,43.5,1.5) : 1;
+}
+window.render=render;
+window.DUR=DUR;
+// preview mode: play in real time when opened in a browser
+if(!/render=1/.test(location.search)){
+  const t0=performance.now();
+  (function loop(){ render(((performance.now()-t0)/1000)%DUR); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>
