@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Z'Expert — Spot stade v2 (calque animé)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,800;1,900&display=block" rel="stylesheet">
+<style>
+  :root{ --teal:#109DBB; --teal2:#2BC0E0; --gold:#F4D44D; --navy:#08101E; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
+  body{font-family:'Montserrat',sans-serif;color:#fff}
+  /* aperçu navigateur : la vidéo de fond derrière */
+  #bgv{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;display:none}
+  .preview #bgv{display:block}
+  #stage{position:absolute;inset:0}
+  .a{position:absolute;opacity:0;will-change:transform,opacity}
+  .big{font-weight:900;font-style:italic;text-transform:uppercase;line-height:.95;letter-spacing:-1px;
+       text-shadow:0 6px 0 rgba(0,0,0,.35), 0 14px 40px rgba(0,0,0,.55)}
+  .chip{display:inline-block;background:var(--gold);color:var(--navy);padding:10px 28px 12px;transform:skewX(-10deg);
+        font-weight:900;font-style:italic;text-transform:uppercase;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .chip.teal{background:var(--teal);color:#fff}
+  .chip > span{display:inline-block;transform:skewX(10deg)}
+  .gold{color:var(--gold)} .tealc{color:var(--teal2)}
+  .shade{position:absolute;opacity:0}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0}
+  #bug{position:absolute;right:56px;top:44px;opacity:0;font-weight:900;font-size:40px;letter-spacing:3px;
+       padding:8px 18px;background:rgba(8,16,30,.55);border-left:6px solid var(--gold)}
+  #bug b{color:var(--teal2)}
+  .logo{position:relative;display:inline-block;font-weight:900;color:#fff;letter-spacing:12px;line-height:1}
+  .logo .hl{position:absolute;left:-3%;height:28%;bottom:2%;background:var(--gold);transform:skewY(-1.5deg);z-index:0;width:0}
+  .logo .w{position:relative;z-index:1;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .logo .w b{color:var(--teal2)}
+  #arrow{position:absolute}
+</style>
+</head>
+<body>
+<video id="bgv" src="fond2.mp4" muted></video>
+<div id="stage">
+  <div class="shade" id="shTop" style="left:0;right:0;top:0;height:520px;background:linear-gradient(to bottom,rgba(8,16,30,.65),transparent)"></div>
+  <div class="shade" id="shBot" style="left:0;right:0;bottom:0;height:560px;background:linear-gradient(to top,rgba(8,16,30,.75),transparent)"></div>
+  <div class="shade" id="shLeft" style="left:0;top:0;bottom:0;width:1100px;background:linear-gradient(to right,rgba(8,16,30,.72),transparent)"></div>
+
+  <!-- A 0 – 3.75 : la place en montage rapide -->
+  <div class="a" data-in="0.15" data-out="3.7" data-fx="slam" style="left:90px;top:90px">
+    <span class="chip teal" style="font-size:40px"><span>Place Stanislas · Nancy</span></span></div>
+  <div class="a big" data-in="1.0" data-out="3.7" data-fx="slam" style="left:90px;bottom:110px;font-size:120px">
+    C'est la<br><span class="gold">mi-temps&nbsp;!</span></div>
+
+  <!-- B 3.75 – 6.09 : le piédestal, la caméra monte -->
+  <div class="a big" data-in="4.0" data-out="6.05" data-fx="slam" style="left:0;right:0;bottom:110px;text-align:center;font-size:84px">
+    Stanislas a un message<br><span class="gold">pour vous…</span></div>
+
+  <!-- C 6.09 – 8.91 : il pointe du doigt -->
+  <div class="a big" data-in="6.25" data-out="8.85" data-fx="zoom" style="left:80px;top:60px;font-size:250px;color:var(--gold)">
+    Vous&nbsp;!</div>
+  <div class="a" data-in="7.0" data-out="8.85" data-fx="pop" style="left:80px;top:340px">
+    <span class="chip teal" style="font-size:56px"><span>Votre projet immobilier&nbsp;?</span></span></div>
+
+  <!-- D 8.91 – 12.19 : il descend -->
+  <div class="a big" data-in="9.1" data-out="12.1" data-fx="slam" style="left:90px;bottom:110px;font-size:96px">
+    Il descend de son<br>piédestal <span class="gold">pour vous&nbsp;!</span></div>
+
+  <!-- E 12.19 – 15.94 : il traverse la place -->
+  <div class="a big" data-in="12.4" data-out="15.85" data-fx="slam" style="left:0;right:0;top:100px;text-align:center;font-size:84px">
+    On va chercher</div>
+  <div class="a" data-in="13.2" data-out="15.85" data-fx="pop" style="left:0;right:0;top:215px;text-align:center">
+    <span class="chip" style="font-size:110px;white-space:nowrap"><span>le meilleur taux</span></span></div>
+
+  <!-- F 15.94 – 19.22 : vers l'Arc Héré -->
+  <div class="a big" data-in="16.1" data-out="19.15" data-fx="zoom" style="left:0;right:0;top:80px;text-align:center;font-size:260px">
+    <span class="gold">+</span><span id="cnt">20</span></div>
+  <div class="a big" data-in="16.7" data-out="19.15" data-fx="slam" style="left:0;right:0;top:345px;text-align:center;font-size:76px">
+    banques <span class="tealc">mises en concurrence</span></div>
+
+  <!-- G 19.22 – 22.5 : les grilles dorées -->
+  <div class="a" data-in="19.4" data-out="22.45" data-fx="left" style="left:90px;top:120px">
+    <span class="chip" style="font-size:150px"><span>0€ de frais</span></span></div>
+  <div class="a" data-in="20.5" data-out="22.45" data-fx="right" style="right:90px;top:340px">
+    <span class="chip teal" style="font-size:110px"><span>Réponse en 48h</span></span></div>
+
+  <!-- H 22.5 – 25.78 : gros plan, il pointe -->
+  <div class="a big" data-in="22.7" data-out="25.7" data-fx="slam" style="left:70px;top:320px;font-size:62px">
+    Le meilleur taux,</div>
+  <div class="a" data-in="23.4" data-out="25.7" data-fx="pop" style="left:70px;top:405px">
+    <span class="chip" style="font-size:66px"><span>c'est notre but&nbsp;!</span></span></div>
+
+  <!-- I 25.78 – 30.47 : signature -->
+  <div class="a" data-in="25.78" data-fx="fade" style="inset:0;background:rgba(8,16,30,.5)"></div>
+  <div class="a" id="f1" data-in="25.9" data-fx="zoom" style="left:0;right:0;top:250px;text-align:center">
+    <div class="logo" style="font-size:190px"><div class="hl" id="hl"></div><div class="w"><b>Z'</b>EXPERT</div></div></div>
+  <div class="a big" data-in="26.5" data-fx="slam" style="left:0;right:0;top:500px;text-align:center;font-size:58px;font-style:normal;font-weight:800">
+    Votre courtier immobilier à <span class="gold">Nancy</span></div>
+  <div class="a" id="f3" data-in="27.1" data-fx="pop" style="left:0;right:0;top:620px;text-align:center">
+    <span class="chip" style="font-size:64px"><span>06 33 67 72 45</span></span></div>
+  <div class="a" data-in="27.6" data-fx="fade" style="left:0;right:0;top:760px;text-align:center;font-size:36px;font-weight:800;letter-spacing:4px;text-transform:uppercase">
+    Étude gratuite · Réponse sous 48h · Sans engagement</div>
+  <div class="a" data-in="27.9" data-fx="fade" style="left:0;right:0;bottom:36px;text-align:center;font-size:22px;font-weight:600;line-height:1.55;color:#DCE6F0">
+    Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.<br>
+    <span style="color:#9FB2C6">SARL Z EXPERT — RCS Nancy 952 463 263 — ORIAS n° 24003114 — COBSP</span></div>
+
+  <div id="bug"><b>Z'</b>EXPERT</div>
+  <div id="flash"></div>
+</div>
+<script>
+const DUR = 30.47;
+const CUTS = [0.9375, 1.875, 2.8125, 3.75, 6.0938, 8.9062, 12.1875, 15.9375, 19.2188, 22.5, 25.7812];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,d)=>clamp((t-a)/d);
+const eOut=x=>1-Math.pow(1-clamp(x),3);
+const eBack=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const inout=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const $=id=>document.getElementById(id);
+const items=[...document.querySelectorAll('.a')];
+
+function render(t){
+  items.forEach(el=>{
+    const a=+el.dataset.in, out=el.dataset.out?+el.dataset.out:null, fx=el.dataset.fx;
+    const p=prog(t,a,.45), pb=eBack(p), po=eOut(p);
+    let o=po, tr='';
+    if(fx==='slam'){ tr=`translateY(${(1-pb)*60}px) skewX(${(1-po)*-12}deg)`; }
+    if(fx==='pop'){ tr=`scale(${.4+.6*pb})`; o=clamp(p*3); }
+    if(fx==='zoom'){ tr=`scale(${1.6-.6*eOut(prog(t,a,.35))})`; o=clamp(p*3); }
+    if(fx==='left'){ tr=`translateX(${(1-pb)*-900}px)`; o=clamp(p*4); }
+    if(fx==='right'){ tr=`translateX(${(1-pb)*900}px)`; o=clamp(p*4); }
+    if(out!==null){ const q=prog(t,out-.18,.18); o*=1-q; tr+=` scale(${1+.15*q})`; }
+    el.style.opacity=o; el.style.transform=tr;
+  });
+
+  const on=(a,b)=>clamp(prog(t,a,.3))*(1-prog(t,b-.2,.2));
+  $('shTop').style.opacity=Math.max(on(12.19,15.94),on(15.94,19.22),on(19.22,22.5));
+  $('shBot').style.opacity=Math.max(on(0,3.75),on(3.75,6.09),on(8.91,12.19));
+  $('shLeft').style.opacity=Math.max(on(6.09,8.91),on(22.5,25.78));
+  let f=0; CUTS.forEach((c,i)=>{ if(t>=c) f=Math.max(f,(i<3?.55:1)*(1-prog(t,c,.25))); });
+  $('flash').style.opacity=f*.85;
+  $('cnt').textContent=Math.max(1,Math.round(20*eOut(prog(t,16.15,1.0))));
+  $('hl').style.width=(inout(prog(t,26.3,.5))*106)+'%';
+  $('f3').style.transform+=` scale(${1+.04*Math.sin(Math.max(0,t-27.6)*6)*clamp(t-27.6)})`;
+  $('bug').style.opacity=clamp(prog(t,4.0,.4))*(1-prog(t,25.6,.2))*.95;
+}
+window.render=render; window.DUR=DUR;
+if(!/render=1/.test(location.search)){
+  document.body.classList.add('preview');
+  const v=$('bgv'); v.play();
+  (function loop(){ render(v.currentTime); requestAnimationFrame(loop); })();
+  v.addEventListener('ended',()=>{v.currentTime=0;v.play();});
+} else render(0);
+</script>
+</body>
+</html>

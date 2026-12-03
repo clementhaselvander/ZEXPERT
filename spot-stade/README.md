@@ -22,3 +22,29 @@ python3 musique.py musique.wav
 node render.js ../zexpert-spot-stade-30s.mp4 musique.wav
 ```
 `overlay.html` ouvert dans un navigateur montre l'aperçu (textes au-dessus de `fond.mp4`).
+
+---
+
+# Version 2 — `zexpert-spot-stade-v2-30s.mp4` (30,5 s, montage calé à 128 bpm)
+
+| Temps | Plan | Texte |
+|---|---|---|
+| 0–3,75 s | Montage rapide de la place (vidéos téléphone) | « Place Stanislas · Nancy » / « C'est la mi-temps ! » |
+| 3,75–6,1 s | Photo du piédestal, la caméra monte vers la statue (break musical) | « Stanislas a un message pour vous… » |
+| 6,1–8,9 s | Photo : il pointe du doigt (reprise du beat) | « VOUS ! » / « Votre projet immobilier ? » |
+| 8,9–12,2 s | IA : il descend du piédestal | « Il descend de son piédestal pour vous ! » |
+| 12,2–15,9 s | IA : il traverse la place | « On va chercher le meilleur taux » |
+| 15,9–19,2 s | IA : vers l'Arc Héré | « +20 banques mises en concurrence » |
+| 19,2–22,5 s | IA : les grilles dorées | « 0 € de frais » / « Réponse en 48h » |
+| 22,5–25,8 s | Photo gros plan, il pointe | « Le meilleur taux, c'est notre but ! » |
+| 25,8–30,5 s | Arc Héré flouté | Logo, téléphone, mentions légales |
+
+Rushes supplémentaires dans `src/rushes/` : `w1_hotel_ville.mp4`, `w2_gouvernement.mp4`, `w3_facade.mp4`,
+`w4_arc_here.mp4`, `w5_carriere.mp4` et `photos/statue_{piedestal,pointe,gros_plan,dos}.jpg`.
+
+```bash
+cd spot-stade/src
+python3 fond2.py
+python3 musique.py musique2.wav musique2.json
+OVERLAY=overlay2.html FOND=fond2.mp4 node render.js ../zexpert-spot-stade-v2-30s.mp4 musique2.wav
+```

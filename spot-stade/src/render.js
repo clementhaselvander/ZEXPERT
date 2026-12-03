@@ -11,10 +11,10 @@ const FPS = 30;
   const args = process.argv.slice(2);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.join(__dirname, 'overlay.html') + '?render=1');
+  await page.goto('file://' + path.join(__dirname, process.env.OVERLAY || 'overlay.html') + '?render=1');
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
-  const fond = path.join(__dirname, 'fond.mp4');
+  const fond = path.join(__dirname, process.env.FOND || 'fond.mp4');
 
   if (args[0] === '--stills') {
     const dir = args[2] || '.';

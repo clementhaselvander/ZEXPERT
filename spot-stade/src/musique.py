@@ -1,11 +1,13 @@
 # Musique énergique « stade » (≈ 30 s, 128 bpm), synthétisée : sans droits d'auteur.
 # Kick, clap, charleston, basse et accords, avec des impacts sur chaque coupe du montage.
-# Usage : python3 musique.py musique.wav
+# Usage : python3 musique.py musique.wav [config.json]
 import sys, wave
 import numpy as np
 
 SR = 44100
-DUR = 30.2
+import json, os
+CFG = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), sys.argv[2]))) if len(sys.argv) > 2 else {'cuts': [4.6, 10.0, 15.0, 20.0, 25.0], 'dur': 30.2, 'break': [0, 4.4], 'big': [4.6, 10.0, 15.0, 20.0, 25.0]}
+DUR = CFG['dur']
 N = int(SR * DUR)
 t = np.arange(N) / SR
 BPM = 128
@@ -65,10 +67,11 @@ nbars = int(DUR / bar) + 1
 for b in range(nbars):
     t0 = b * bar
     root, chord = prog[b % 4]
-    intro = t0 < 4.4             # intro : seulement les accords et un kick léger
-    outro = t0 > 26.5
+    intro = CFG['break'][0] <= t0 + 0.01 < CFG['break'][1]   # break : accords seuls
+    outro = t0 > DUR - 4.2
     for k in range(4):
         tb = t0 + k * B
+        intro = CFG['break'][0] <= tb + 0.01 < CFG['break'][1]
         add(tb, kick(), 0.9 if not intro else 0.5)
         if not intro and k in (1, 3): add(tb, clap(), 0.7)
         if not intro:
@@ -78,7 +81,8 @@ for b in range(nbars):
             for h in (0.5, ):
                 d = np.arange(int(B / 2 * SR)) / SR
                 add(tb + h * B, saw(hz(root - 24), d, 5) * np.exp(-d * 6), 0.32)
-    # accords (stabs sur les contretemps ou nappe en intro)
+    # accords (stabs sur les contretemps ou nappe pendant le break)
+    intro = CFG['break'][0] <= t0 + 0.01 < CFG['break'][1]
     if intro or outro:
         d = np.arange(int(bar * SR)) / SR
         env = np.clip(d / .3, 0, 1) * np.clip((bar - d) / .3, 0, 1)
@@ -92,9 +96,11 @@ for b in range(nbars):
                 add(t0 + k * B / 2, sig, 0.07)
 
 # Impacts sur les coupes et montées avant
-for c in [4.6, 10.0, 15.0, 20.0, 25.0]:
+for c in CFG['big']:
     add(c - 1.2, riser(1.2), 0.5)
     add(c, impact(), 0.7)
+for c in CFG['cuts']:
+    if c not in CFG['big']: add(c, impact()[:int(.4*SR)], 0.25)
 
 # Simple réverb
 rev = np.zeros(N)
