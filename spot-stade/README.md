@@ -74,3 +74,26 @@ python3 musique.py musique3.wav musique3.json
 OVERLAY=overlay3.html FOND=fond3.mp4 node render.js ../zexpert-spot-stade-v3-45s.mp4 musique3.wav
 ```
 Le QR code (`src/qr_appel.png`) compose le 06 33 67 72 45 ; il peut pointer vers le site à la place.
+
+---
+
+# Version 4 — `zexpert-spot-stade-v4-45s.mp4` (45 s, charte « carte de visite »)
+
+Motion design blanc / teal / jaune (cercles, pointillés, panneau diagonal), avec des plans réels insérés.
+
+| Temps | Scène |
+|---|---|
+| 0–1,9 s | Vraie vidéo rue Héré : « Un projet immobilier ? » |
+| 1,9–5,6 s | Logo Z'EXPERT, « Accompagne vos financements » |
+| 5,6–13,1 s | **01 — Un montage de projet sur mesure** (fiche projet dont les curseurs se règlent) |
+| 13,1–20,6 s | **02 — Un réseau bancaire dynamique** (réseau de banques qui se connecte, +20 banques partenaires) |
+| 20,6–28,1 s | **03 — Un accompagnement de A à Z** (Stanislas qui marche + parcours Étude → Signature) |
+| 28,1–35,6 s | **04 — Pour que ton prêt immobilier soit moins stressant… Appelle Vincent !** (break puis reprise, statue qui pointe, téléphone) |
+| 35,6–45 s | Carte de visite : logo, 3 points forts, QR code « Scannez pour appeler Vincent », téléphone, mentions légales |
+
+```bash
+cd spot-stade/src
+bash prep4.sh
+python3 musique.py musique4.wav musique4.json
+node render4.js ../zexpert-spot-stade-v4-45s.mp4 musique4.wav
+```

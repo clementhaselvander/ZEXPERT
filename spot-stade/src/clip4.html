@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Z'Expert — Spot stade v4 (45 s)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=block" rel="stylesheet">
+<style>
+  :root{ --teal:#109DBB; --teal-d:#0B7F99; --teal-l:#E8F5F8; --gold:#F4D44D; --navy:#0B2533; --ink:#16323F; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:#fff}
+  body{font-family:'Montserrat',sans-serif;color:var(--ink)}
+  #stage{position:absolute;inset:0;overflow:hidden;background:#fff}
+  .sec{position:absolute;inset:0;display:none}
+  .a{position:absolute;opacity:0;will-change:transform,opacity}
+  .t{font-weight:900;line-height:.98;letter-spacing:-1px;color:var(--teal)}
+  .t.dark{color:var(--navy)}
+  .hl{position:relative;display:inline-block;z-index:0}
+  .hl::before{content:'';position:absolute;left:-14px;right:-14px;bottom:4%;height:42%;background:var(--gold);transform:skewY(-1.8deg) scaleX(var(--w,1));transform-origin:left;z-index:-1}
+  .chip{display:inline-block;background:var(--gold);color:var(--navy);padding:8px 30px 12px;transform:skewX(-10deg);font-weight:900;box-shadow:0 14px 30px rgba(11,37,51,.18)}
+  .chip>span{display:inline-block;transform:skewX(10deg)}
+  .num{width:110px;height:110px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;font-size:48px;display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px rgba(16,157,187,.35)}
+  .card{background:#fff;border-radius:34px;box-shadow:0 40px 80px rgba(11,37,51,.16);border:1px solid #E3EEF2}
+
+  /* décor « carte de visite » */
+  .ring{position:absolute;border-radius:50%;border:38px solid var(--gold)}
+  .dots{position:absolute;background-image:radial-gradient(var(--teal) 3.2px, transparent 3.6px);background-size:30px 30px}
+  .arc{position:absolute;border-radius:50%;border:4px solid var(--teal)}
+  .diag{position:absolute;background:var(--teal)}
+
+  /* logo */
+  .logo{position:relative;display:inline-block;font-weight:900;color:var(--teal);letter-spacing:8px;line-height:1}
+  .logo .bar{position:absolute;left:-4%;bottom:6%;height:34%;width:0;background:var(--gold);transform:skewY(-2deg) rotate(-1.5deg);z-index:0}
+  .logo .w{position:relative;z-index:1}
+  .tag{font-weight:800;font-style:italic;color:var(--teal)}
+
+  /* rideau de transition */
+  #wipe{position:absolute;top:-10%;height:120%;width:140%;left:0;background:var(--teal);transform:skewX(-14deg) translateX(200%);z-index:80}
+  #wipe2{position:absolute;top:-10%;height:120%;width:30%;left:0;background:var(--gold);transform:skewX(-14deg) translateX(700%);z-index:79}
+  #legal{position:absolute;left:0;right:0;bottom:0;height:48px;line-height:48px;background:#fff;text-align:center;font-size:19px;font-weight:600;color:#6B8794;z-index:70;opacity:0}
+
+  /* sliders phrase 1 */
+  .sl{margin:34px 0}
+  .sl .lab{display:flex;justify-content:space-between;font-weight:800;font-size:28px;color:var(--navy);margin-bottom:16px}
+  .sl .tr{position:relative;height:14px;border-radius:8px;background:#E3EEF2}
+  .sl .fi{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--teal)}
+  .sl .kn{position:absolute;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;border:8px solid var(--teal);box-shadow:0 6px 14px rgba(0,0,0,.15)}
+  .ok{display:flex;align-items:center;gap:18px;font-weight:900;font-size:32px;color:#fff;background:var(--teal);border-radius:20px;padding:20px 28px}
+
+  /* réseau phrase 2 */
+  #net line{stroke:var(--teal);stroke-width:4}
+  .bank{position:absolute;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:50%;background:#fff;border:4px solid var(--teal);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(11,37,51,.12)}
+  .hub{position:absolute;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;box-shadow:0 0 0 18px rgba(16,157,187,.15),0 30px 60px rgba(16,157,187,.35)}
+  .pulse{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(244,212,77,.35)}
+
+  /* parcours phrase 3 */
+  .step{position:absolute;top:0;transform:translateX(-50%);text-align:center}
+  .step .d{width:44px;height:44px;border-radius:50%;background:#fff;border:6px solid #CFE3EA;margin:0 auto}
+  .step .n{margin-top:16px;font-weight:800;font-size:26px;color:#8AA5B0;white-space:nowrap}
+  .az{position:absolute;top:-36px;font-weight:900;font-size:96px;color:var(--teal);line-height:1}
+
+  /* phrase 4 */
+  #s4bg{position:absolute;inset:0;background:var(--teal)}
+  .phone{display:inline-flex;align-items:center;gap:26px;background:#fff;color:var(--navy);border-radius:80px;padding:22px 48px 22px 30px;font-weight:900;font-size:76px;box-shadow:0 24px 50px rgba(0,0,0,.2)}
+  .phone i{width:86px;height:86px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+
+  /* carte finale */
+  .badge{display:flex;flex-direction:column;align-items:center;width:250px;text-align:center}
+  .badge .c{width:120px;height:120px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px rgba(16,157,187,.3)}
+  .badge .l{margin-top:18px;font-weight:900;font-size:24px;line-height:1.2;color:var(--teal);text-transform:uppercase}
+  .vsep{width:5px;height:110px;background:var(--gold);border-radius:3px;margin-top:6px}
+  .qr{background:#fff;border-radius:28px;padding:22px 22px 14px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+  .qr img{width:270px;height:270px;display:block}
+  .qr div{font-weight:900;font-size:24px;color:var(--navy);text-transform:uppercase;margin-top:6px;line-height:1.2}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===== 0 : accroche, vraie vidéo (0 – 1.875) ===== -->
+  <section class="sec" id="s0" data-s="0" data-e="1.875">
+    <img id="vIntro" src="frames4/intro/0001.jpg" style="position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover">
+    <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(11,37,51,.75),transparent 60%)"></div>
+    <div class="a t" data-in="0.12" data-fx="slam" style="left:110px;bottom:120px;font-size:130px;color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.5)">
+      Un projet<br><span style="color:var(--gold)">immobilier&nbsp;?</span></div>
+  </section>
+
+  <!-- ===== 1 : logo (1.875 – 5.625) ===== -->
+  <section class="sec" id="s1" data-s="1.875" data-e="5.625">
+    <div class="a diag" data-in="1.9" data-fx="slideL" style="right:-200px;top:0;width:640px;height:1080px;transform-origin:right;clip-path:polygon(55% 0,100% 0,100% 100%,0 100%)"></div>
+    <div class="a ring" data-in="2.1" data-fx="pop" style="left:-150px;top:640px;width:420px;height:420px"></div>
+    <div class="a dots" data-in="2.3" data-fx="fade" style="right:430px;top:90px;width:300px;height:180px"></div>
+    <div class="a arc" data-in="2.2" data-fx="fade" style="left:-120px;top:-140px;width:420px;height:420px"></div>
+    <div class="a" data-in="2.25" data-fx="zoom" style="left:0;right:0;top:330px;text-align:center">
+      <div class="logo" style="font-size:210px"><div class="bar" id="bar1"></div><div class="w">Z'EXPERT</div></div></div>
+    <div class="a tag" data-in="3.0" data-fx="up" style="left:0;right:0;top:600px;text-align:center;font-size:66px">Accompagne vos financements</div>
+    <div class="a" data-in="3.6" data-fx="up" style="left:0;right:0;top:720px;text-align:center;font-weight:800;font-size:32px;letter-spacing:6px;text-transform:uppercase;color:var(--navy)">Courtier en crédit immobilier · Nancy</div>
+  </section>
+
+  <!-- ===== 2 : phrase 1 — montage de projet sur mesure (5.625 – 13.125) ===== -->
+  <section class="sec" id="s2" data-s="5.625" data-e="13.125">
+    <div class="a ring" data-in="5.7" data-fx="pop" style="right:-170px;top:-170px;width:460px;height:460px"></div>
+    <div class="a dots" data-in="5.8" data-fx="fade" style="left:80px;bottom:70px;width:270px;height:150px"></div>
+    <div class="a num" data-in="5.85" data-fx="pop" style="left:140px;top:210px">01</div>
+    <div class="a t" data-in="6.1" data-fx="slam" style="left:140px;top:370px;font-size:132px">Un montage</div>
+    <div class="a t dark" data-in="6.5" data-fx="slam" style="left:140px;top:510px;font-size:132px">de projet</div>
+    <div class="a" data-in="7.0" data-fx="pop" style="left:150px;top:670px"><span class="chip" style="font-size:118px"><span>sur mesure</span></span></div>
+    <div class="a card" data-in="6.8" data-fx="right" style="left:1100px;top:170px;width:680px;padding:46px 54px">
+      <div style="display:flex;align-items:center;gap:22px;margin-bottom:10px">
+        <svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#109DBB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+        <div style="font-weight:900;font-size:40px;color:var(--navy)">Votre projet</div>
+      </div>
+      <div class="sl"><div class="lab"><span>Apport</span></div><div class="tr"><div class="fi" id="f1"></div><div class="kn" id="k1"></div></div></div>
+      <div class="sl"><div class="lab"><span>Durée</span></div><div class="tr"><div class="fi" id="f2"></div><div class="kn" id="k2"></div></div></div>
+      <div class="sl"><div class="lab"><span>Mensualité</span></div><div class="tr"><div class="fi" id="f3"></div><div class="kn" id="k3"></div></div></div>
+      <div class="sl"><div class="lab"><span>Assurance</span></div><div class="tr"><div class="fi" id="f4"></div><div class="kn" id="k4"></div></div></div>
+      <div class="ok a" id="ok1" data-in="11.0" data-fx="pop" style="position:relative;margin-top:30px">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#F4D44D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>
+        Adapté à votre profil</div>
+    </div>
+  </section>
+
+  <!-- ===== 3 : phrase 2 — réseau bancaire dynamique (13.125 – 20.625) ===== -->
+  <section class="sec" id="s3" data-s="13.125" data-e="20.625">
+    <div class="a ring" data-in="13.2" data-fx="pop" style="left:-180px;bottom:-200px;width:470px;height:470px"></div>
+    <div class="a num" data-in="13.35" data-fx="pop" style="left:140px;top:210px">02</div>
+    <div class="a t" data-in="13.6" data-fx="slam" style="left:140px;top:370px;font-size:132px">Un réseau</div>
+    <div class="a t dark" data-in="14.0" data-fx="slam" style="left:140px;top:510px;font-size:132px">bancaire</div>
+    <div class="a" data-in="14.5" data-fx="pop" style="left:150px;top:670px"><span class="chip" style="font-size:118px"><span>dynamique</span></span></div>
+    <div id="netwrap" style="position:absolute;left:0;top:0;width:1920px;height:1080px">
+      <svg id="net" width="1920" height="1080" style="position:absolute;left:0;top:0"></svg>
+      <div id="banks"></div>
+      <div class="hub a" id="hub" data-in="13.8" data-fx="pop" style="left:1400px;top:520px">
+        <div style="font-size:64px;letter-spacing:2px">Z'</div><div style="font-size:24px;letter-spacing:4px">EXPERT</div></div>
+    </div>
+    <div class="a" data-in="17.2" data-fx="up" style="left:1080px;top:930px;width:640px;text-align:center;font-weight:900;font-size:46px;color:var(--navy)">
+      <span style="color:var(--teal);font-size:64px">+<span id="cnt">20</span></span> banques partenaires</div>
+  </section>
+
+  <!-- ===== 4 : phrase 3 — accompagnement de A à Z (20.625 – 28.125) ===== -->
+  <section class="sec" id="s4" data-s="20.625" data-e="28.125">
+    <div class="a dots" data-in="20.7" data-fx="fade" style="right:70px;top:60px;width:300px;height:150px"></div>
+    <div class="a num" data-in="20.85" data-fx="pop" style="left:140px;top:150px">03</div>
+    <div class="a t" data-in="21.1" data-fx="slam" style="left:140px;top:310px;font-size:92px">Un accompagnement</div>
+    <div class="a t dark" data-in="21.5" data-fx="slam" style="left:140px;top:430px;font-size:110px">de <span class="chip" style="font-size:130px;color:var(--navy)"><span>A à Z</span></span></div>
+    <div class="a" data-in="21.3" data-fx="right" style="left:1250px;top:150px;width:560px;height:430px;border-radius:34px;overflow:hidden;box-shadow:0 40px 80px rgba(11,37,51,.25);border:10px solid #fff;outline:6px solid var(--teal)">
+      <img id="vMarche" src="frames4/marche/0001.jpg" style="width:100%;height:100%;object-fit:cover">
+    </div>
+    <div class="a" data-in="21.9" data-fx="fade" style="left:220px;right:220px;top:830px;height:0">
+      <div style="position:absolute;left:0;right:0;top:19px;height:8px;border-radius:4px;background:#E3EEF2"></div>
+      <div id="prog" style="position:absolute;left:0;top:19px;height:8px;border-radius:4px;background:var(--teal);width:0"></div>
+      <div class="az" style="left:-120px">A</div><div class="az" style="right:-120px">Z</div>
+      <div class="step" style="left:0%"><div class="d" id="d0"></div><div class="n" id="n0">Étude gratuite</div></div>
+      <div class="step" style="left:33.3%"><div class="d" id="d1"></div><div class="n" id="n1">Comparaison</div></div>
+      <div class="step" style="left:66.6%"><div class="d" id="d2"></div><div class="n" id="n2">Négociation</div></div>
+      <div class="step" style="left:100%"><div class="d" id="d3"></div><div class="n" id="n3">Signature</div></div>
+    </div>
+  </section>
+
+  <!-- ===== 5 : phrase 4 — appelle Vincent (28.125 – 35.625) ===== -->
+  <section class="sec" id="s5" data-s="28.125" data-e="35.625">
+    <div id="s4bg"></div>
+    <div class="a dots" data-in="28.2" data-fx="fade" style="left:90px;top:70px;width:300px;height:150px;background-image:radial-gradient(rgba(255,255,255,.55) 3.2px, transparent 3.6px)"></div>
+    <div class="a" data-in="28.3" data-out="31.8" data-fx="up" style="left:0;right:0;top:330px;text-align:center;font-weight:800;font-size:84px;color:#fff;line-height:1.15">
+      Pour que ton prêt immobilier<br>soit <span class="hl" id="hl4" style="color:var(--navy)">moins stressant…</span></div>
+    <!-- le drop -->
+    <div class="a" id="circ" data-in="31.875" data-fx="zoom" style="left:1060px;top:150px;width:780px;height:780px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 22px var(--gold),0 40px 90px rgba(0,0,0,.3)">
+      <img id="pointe" src="frames4/pointe.jpg" style="position:absolute;width:1100px;left:-210px;top:-60px">
+    </div>
+    <div class="a" data-in="32.0" data-fx="left" style="left:120px;top:250px;font-weight:900;font-size:86px;color:#fff;line-height:1">Appelle</div>
+    <div class="a" data-in="32.3" data-fx="slam" style="left:110px;top:345px;font-weight:900;font-size:190px;color:var(--gold);line-height:1;letter-spacing:-2px;text-shadow:0 12px 40px rgba(0,0,0,.18)">Vincent&nbsp;!</div>
+    <div class="a" id="ph4" data-in="33.0" data-fx="pop" style="left:120px;top:600px">
+      <div class="phone"><i><svg id="ring4" width="46" height="46" viewBox="0 0 24 24" fill="#0B2533"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></i>06 33 67 72 45</div></div>
+    <div class="a" data-in="33.6" data-fx="up" style="left:130px;top:780px;font-weight:800;font-size:34px;color:#fff;letter-spacing:3px;text-transform:uppercase">Étude gratuite · Réponse en 48h</div>
+  </section>
+
+  <!-- ===== 6 : carte de visite finale (35.625 – 45) ===== -->
+  <section class="sec" id="s6" data-s="35.625" data-e="45.1">
+    <div class="a diag" data-in="35.7" data-fx="slideL" style="right:0;top:0;width:820px;height:1080px;clip-path:polygon(38% 0,100% 0,100% 100%,0 100%)"></div>
+    <div class="a ring" data-in="35.9" data-fx="pop" style="right:250px;top:260px;width:430px;height:430px;border-width:120px;opacity:.9"></div>
+    <div class="a dots" data-in="36.0" data-fx="fade" style="right:120px;top:60px;width:260px;height:150px;background-image:radial-gradient(var(--gold) 3.2px, transparent 3.6px)"></div>
+    <div class="a arc" data-in="35.9" data-fx="fade" style="left:-160px;top:-160px;width:420px;height:420px"></div>
+    <div class="a" data-in="36.0" data-fx="zoom" style="left:150px;top:90px">
+      <div class="logo" style="font-size:170px"><div class="bar" id="bar6"></div><div class="w">Z'EXPERT</div></div></div>
+    <div class="a tag" data-in="36.5" data-fx="up" style="left:160px;top:290px;font-size:60px">Accompagne vos financements</div>
+    <div class="a" data-in="36.9" data-fx="up" style="left:160px;top:400px;font-weight:600;font-size:34px;line-height:1.4;color:var(--navy);padding-left:26px;border-left:6px solid var(--gold)">
+      Votre courtier en crédit immobilier à <b style="color:var(--teal)">Nancy</b>.<br>Étude gratuite, <b style="color:var(--teal)">réponse sous 48h</b>, sans engagement.</div>
+    <div class="a" data-in="37.4" data-fx="up" style="left:160px;top:570px;display:flex;gap:28px">
+      <div class="badge"><div class="c"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div class="l">Projet<br>sur mesure</div></div>
+      <div class="vsep"></div>
+      <div class="badge"><div class="c"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg></div><div class="l">Réseau bancaire<br>dynamique</div></div>
+      <div class="vsep"></div>
+      <div class="badge"><div class="c"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 12.5l3 3 6-6.5"/></svg></div><div class="l">Accompagnement<br>de A à Z</div></div>
+    </div>
+    <div class="a" data-in="37.0" data-fx="pop" style="right:240px;top:300px">
+      <div class="qr"><img src="qr_appel.png" alt=""><div>Scannez pour<br>appeler Vincent</div></div></div>
+    <!-- bandeau bas -->
+    <div class="a" data-in="38.0" data-fx="upbar" style="left:0;bottom:56px;width:1290px;height:130px;background:var(--teal);border-radius:0 70px 70px 0;display:flex;align-items:center;gap:30px;padding-left:150px;color:#fff">
+      <svg id="ring6" width="62" height="62" viewBox="0 0 24 24" fill="#F4D44D"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      <div style="font-weight:900;font-size:74px;letter-spacing:2px">06 33 67 72 45</div>
+      <div style="font-weight:800;font-size:30px;line-height:1.15;opacity:.95">Appelez<br><span style="color:var(--gold)">Vincent</span></div>
+    </div>
+  </section>
+
+  <div id="legal">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. — SARL Z EXPERT · RCS Nancy 952 463 263 · ORIAS n° 24003114 · COBSP</div>
+  <div id="wipe2"></div>
+  <div id="wipe"></div>
+</div>
+
+<script>
+const DUR = 45.0;
+const WIPES = [1.875, 5.625, 13.125, 20.625, 28.125, 35.625];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,d)=>clamp((t-a)/d);
+const eOut=x=>1-Math.pow(1-clamp(x),3);
+const eBack=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const inout=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const $=id=>document.getElementById(id);
+
+// --- construction du réseau bancaire ---
+const HX=1400, HY=520, banks=[];
+(function(){
+  const svgNS='http://www.w3.org/2000/svg', net=$('net'), box=$('banks');
+  const icon='<svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#109DBB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>';
+  const N=10;
+  for(let i=0;i<N;i++){
+    const ang=-Math.PI/2 + i*2*Math.PI/N, r = i%2? 330:375;
+    const x=HX+Math.cos(ang)*r, y=HY+Math.sin(ang)*r*0.88;
+    const l=document.createElementNS(svgNS,'line');
+    l.setAttribute('x1',HX); l.setAttribute('y1',HY); l.setAttribute('x2',HX); l.setAttribute('y2',HY);
+    net.appendChild(l);
+    const b=document.createElement('div'); b.className='bank'; b.style.left=x+'px'; b.style.top=y+'px'; b.innerHTML=icon; b.style.opacity=0;
+    box.appendChild(b);
+    const p=document.createElement('div'); p.className='pulse'; p.style.opacity=0; box.appendChild(p);
+    banks.push({x,y,l,b,p,t0:14.3+i*0.22});
+  }
+})();
+
+const secs=[...document.querySelectorAll('.sec')];
+const items=[...document.querySelectorAll('.a')];
+
+function anim(el,t){
+  const a=+el.dataset.in, out=el.dataset.out?+el.dataset.out:null, fx=el.dataset.fx;
+  const p=prog(t,a,.5), pb=eBack(p), po=eOut(p);
+  let o=po, tr='';
+  switch(fx){
+    case 'slam': tr=`translateY(${(1-pb)*70}px)`; break;
+    case 'up': tr=`translateY(${(1-po)*40}px)`; break;
+    case 'pop': tr=`scale(${.3+.7*pb})`; o=clamp(p*3); break;
+    case 'zoom': tr=`scale(${1.35-.35*eOut(prog(t,a,.45))})`; o=clamp(p*3); break;
+    case 'left': tr=`translateX(${(1-pb)*-600}px)`; o=clamp(p*3); break;
+    case 'right': tr=`translateX(${(1-pb)*700}px)`; o=clamp(p*3); break;
+    case 'slideL': tr=`translateX(${(1-eOut(prog(t,a,.6)))*900}px)`; o=1*(t>=a); break;
+    case 'upbar': tr=`translateX(${(1-eOut(prog(t,a,.6)))*-1300}px)`; o=1*(t>=a); break;
+    case 'fade': o=po; break;
+  }
+  if(out!==null){ const q=prog(t,out-.3,.3); o*=1-q; tr+=` translateY(${-40*q}px)`; }
+  el.style.opacity=o; el.style.transform=tr;
+}
+
+function frame(img, folder, t, t0, n){
+  const i=Math.min(n, Math.max(1, Math.floor((t-t0)*30)+1));
+  const src=`frames4/${folder}/${String(i).padStart(4,'0')}.jpg`;
+  if(!img.src.endsWith(src)) img.src=src;
+  return img;
+}
+
+async function render(t){
+  secs.forEach(s=>{ s.style.display = (t>=+s.dataset.s && t<+s.dataset.e)?'block':'none'; });
+  items.forEach(el=>anim(el,t));
+
+  // rideau teal + filet jaune à chaque changement de scène
+  let w=200, w2=700;
+  WIPES.forEach(c=>{
+    if(t>c-.4 && t<c+.4){
+      const k=(t-(c-.4))/.8;                         // 0 → 1
+      w = 120 - inout(k)*260;                        // traverse de droite à gauche
+      w2 = w*4.7 + 90;
+    }
+  });
+  $('wipe').style.transform=`skewX(-14deg) translateX(${w}%)`;
+  $('wipe2').style.transform=`skewX(-14deg) translateX(${w2}%)`;
+
+  // logos : barre jaune
+  $('bar1').style.width=(inout(prog(t,2.6,.5))*108)+'%';
+  $('bar6').style.width=(inout(prog(t,36.4,.5))*108)+'%';
+
+  // phrase 1 : réglage des curseurs « sur mesure »
+  const tg=[[.25,.62,7.4],[.8,.45,8.0],[.3,.55,8.6],[.6,.38,9.2]];
+  tg.forEach(([v0,v1,ts],i)=>{
+    const wob=Math.sin((t-ts)*5)*.07*(1-prog(t,ts+.4,1.4));
+    const v=v0+(v1-v0)*inout(prog(t,ts,1.0)) + (t>ts?wob:0);
+    $('f'+(i+1)).style.width=(v*100)+'%'; $('k'+(i+1)).style.left=(v*100)+'%';
+  });
+
+  // phrase 2 : réseau qui se connecte, impulsions qui circulent
+  banks.forEach((b,i)=>{
+    const p=inout(prog(t,b.t0,.45));
+    b.l.setAttribute('x2',HX+(b.x-HX)*p); b.l.setAttribute('y2',HY+(b.y-HY)*p);
+    b.b.style.opacity=prog(t,b.t0+.3,.2); b.b.style.transform=`scale(${.5+.5*eBack(prog(t,b.t0+.3,.4))})`;
+    const ph=((t-b.t0-.8)*0.9 + i*.37)%1, on=t>b.t0+.8;
+    const dir = i%2 ? ph : 1-ph;
+    b.p.style.opacity=on?Math.sin(Math.PI*ph):0;
+    b.p.style.left=(HX+(b.x-HX)*dir)+'px'; b.p.style.top=(HY+(b.y-HY)*dir)+'px';
+  });
+  const pulse=1+.05*Math.sin(t*2*Math.PI*128/60/2);
+  $('hub').style.transform+=` scale(${t>14.3?pulse:1})`;
+  $('cnt').textContent=Math.max(1,Math.round(20*eOut(prog(t,17.3,1.2))));
+
+  // phrase 3 : la statue marche, le parcours avance de A à Z
+  frame($('vMarche'),'marche',t,21.3,188);
+  const pr=inout(prog(t,22.2,5.2));
+  $('prog').style.width=(pr*100)+'%';
+  for(let i=0;i<4;i++){
+    const on=pr>=i/3-0.001;
+    $('d'+i).style.background=on?'#109DBB':'#fff'; $('d'+i).style.borderColor=on?'#F4D44D':'#CFE3EA';
+    $('d'+i).style.transform=`scale(${on?1.15:1})`;
+    $('n'+i).style.color=on?'#0B2533':'#8AA5B0';
+  }
+
+  // phrase 4
+  $('hl4').style.setProperty('--w', inout(prog(t,29.6,.6)));
+  $('s4bg').style.background = t<31.875 ? '#109DBB' : '#109DBB';
+  const z=prog(t,31.875,3.7);
+  $('pointe').style.transform=`scale(${1+.08*z}) translate(${-10*z}px,${-6*z}px)`;
+  const rg=(t>33.3)?Math.sin(t*40)*10*Math.max(0,Math.sin((t-33.3)*3)):0;
+  $('ring4').style.transform=`rotate(${rg}deg)`;
+  $('ph4').style.transform+=` scale(${1+.03*Math.sin(Math.max(0,t-33.6)*6)*clamp(t-33.6)})`;
+
+  // fin
+  const rg6=(t>39)?Math.sin(t*40)*10*Math.max(0,Math.sin((t-39)*2.5)):0;
+  $('ring6').style.transform=`rotate(${rg6}deg)`;
+  $('legal').style.opacity = t>=35.625 ? prog(t,38.3,.5) : 0;
+
+  // charger les images vidéo avant la capture
+  await Promise.all([...document.querySelectorAll('img')].filter(i=>i.offsetParent!==null).map(i=>i.decode().catch(()=>{})));
+  frame($('vIntro'),'intro',t,0,57);
+  await $('vIntro').decode().catch(()=>{});
+}
+window.render=render; window.DUR=DUR;
+
+if(!/render=1/.test(location.search)){
+  const t0=performance.now();
+  (async function loop(){ await render(((performance.now()-t0)/1000)%DUR); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>
