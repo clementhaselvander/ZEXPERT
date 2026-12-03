@@ -97,3 +97,29 @@ bash prep4.sh
 python3 musique.py musique4.wav musique4.json
 node render4.js ../zexpert-spot-stade-v4-45s.mp4 musique4.wav
 ```
+
+---
+
+# Version 5 — maquette calée sur la musique fournie (54,8 s)
+
+Montage recalé sur « Gangsta's Paradise » (remix Naxsy), 92 bpm, joué depuis le début.
+**La vidéo avec cette musique n'est pas versionnée (musique sous droits) ; ne pas diffuser sans licence.**
+
+| Temps | Musique | Scène |
+|---|---|---|
+| 0–7,8 s | intro | Accroche en vrais plans : « Acheter à Nancy ? » · « Banques. Taux. Assurance. Dossiers… » (un mot par temps) · « Un vrai casse-tête ? » |
+| 7,8–10,4 s | | Logo Z'EXPERT |
+| 10,4–20,9 s | | 01 — Un montage de projet sur mesure |
+| 20,9–31,3 s | montée | 02 — Un réseau bancaire dynamique |
+| 31,3–39,1 s | | 03 — Un accompagnement de A à Z |
+| 39,1–41,75 s | creux avant le drop | « Pour que ton prêt immobilier soit moins stressant… » |
+| 41,75–47 s | **drop** | Plan IA (Higgsfield) : Stanislas se tourne et pointe le spectateur — « Appelle Vincent ! » |
+| 47–54,8 s | | Carte de visite, QR code, téléphone, mentions légales |
+
+```bash
+cd spot-stade/src
+bash prep4.sh && bash prep5.sh
+CLIP=clip5.html node render4.js ../MAQUETTE-v5.mp4 musique.wav
+```
+`clip5.html` réutilise les scènes de la v4 en remappant le temps (table `SEGS`).
+Le plan IA est dans `src/hf/statue_pointe_hf.mp4`.

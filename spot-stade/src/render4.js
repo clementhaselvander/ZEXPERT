@@ -9,14 +9,14 @@ const FPS = 30;
   const args = process.argv.slice(2);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.join(__dirname, 'clip4.html') + '?render=1');
+  await page.goto('file://' + path.join(__dirname, process.env.CLIP || 'clip4.html') + '?render=1');
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
 
   if (args[0] === '--stills') {
     for (const t of args[1].split(',').map(Number)) {
       await page.evaluate(async t => { await render(t); }, t);
-      await page.screenshot({ path: path.join(args[2] || '.', `v4_${t}.jpg`), type: 'jpeg', quality: 85 });
+      await page.screenshot({ path: path.join(args[2] || '.', `${process.env.PFX||'v4'}_${t}.jpg`), type: 'jpeg', quality: 85 });
     }
     await browser.close(); return;
   }
