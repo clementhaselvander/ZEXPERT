@@ -123,3 +123,16 @@ CLIP=clip5.html node render4.js ../MAQUETTE-v5.mp4 musique.wav
 ```
 `clip5.html` réutilise les scènes de la v4 en remappant le temps (table `SEGS`).
 Le plan IA est dans `src/hf/statue_pointe_hf.mp4`.
+
+## Version 6 — « Le match du crédit » (motion design, 54,8 s)
+
+Concept : votre projet immo est mené « 0 – 1 » par les banques ; le coach Z'Expert déroule sa tactique
+(sur mesure → réseau de +20 banques → de A à Z) et marque sur le drop de la musique (41,75 s) :
+« BUUUT ! », 1 – 0, puis « Appelle Vincent », le 06 33 67 72 45, un QR code d'appel et la signature avec les mentions légales.
+
+```bash
+cd src
+CLIP=clip6.html PFX=v6 node render4.js --stills 4,24.5,42.6,51 /tmp/stills   # captures de contrôle
+CLIP=clip6.html node render4.js ../MAQUETTE-v6-match-du-credit.mp4 musique5.wav
+```
+La vidéo n'est pas committée, car elle contient une musique sous droits.
