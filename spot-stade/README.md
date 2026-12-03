@@ -148,3 +148,14 @@ cd src
 ./prep7.sh                       # images du film -> frames7/v (rushes/v7_film.mp4)
 CLIP=clip7.html node render4.js ../MAQUETTE-v7-film-habille.mp4 musique5.wav
 ```
+
+## Version 8 — le film place Stanislas habillé (54,8 s)
+
+Même traitement que la v7, appliqué au film « Spot_ZExpert_V1_travail » (place Stanislas, la statue qui pointe et fait « appelle-moi »).
+Les bandeaux opaques sont calés pour masquer les sous-titres incrustés dans la source, et le logo couvre celui d'origine.
+
+```bash
+cd src
+./prep8.sh                       # images du film -> frames8/v (rushes/v8_place.mp4)
+CLIP=clip8.html node render4.js ../MAQUETTE-v8-place-stanislas.mp4 musique5.wav
+```
