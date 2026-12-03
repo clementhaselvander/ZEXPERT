@@ -159,3 +159,15 @@ cd src
 ./prep8.sh                       # images du film -> frames8/v (rushes/v8_place.mp4)
 CLIP=clip8.html node render4.js ../MAQUETTE-v8-place-stanislas.mp4 musique5.wav
 ```
+
+## Version 9 — place Stanislas, version courte de 45 s
+
+Le film de la v8 est remonté : vue aérienne → grilles → opéra → arc, puis **les 3 plans de la statue enchaînés**
+(pigeons → elle pointe → « appelle-moi »), de 20,6 s à 36,5 s. On passe ensuite à l'écran « Appelle Vincent » (36,5 s), puis à la signature sur le drop (41,75 s).
+La musique part du début du morceau, avec un fondu à 45 s. Les bandeaux se relaient sans interruption pour masquer les sous-titres incrustés.
+
+```bash
+cd src
+./prep9.sh                       # montage -> frames9/v + musique9.wav (45 s)
+CLIP=clip9.html node render4.js ../MAQUETTE-v9-place-stanislas-45s.mp4 musique9.wav
+```
