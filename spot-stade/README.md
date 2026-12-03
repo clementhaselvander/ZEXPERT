@@ -136,3 +136,15 @@ CLIP=clip6.html PFX=v6 node render4.js --stills 4,24.5,42.6,51 /tmp/stills   # c
 CLIP=clip6.html node render4.js ../MAQUETTE-v6-match-du-credit.mp4 musique5.wav
 ```
 La vidéo n'est pas committée, car elle contient une musique sous droits.
+
+## Version 7 — le film IA habillé (54,8 s)
+
+Le film IA fourni (construction → rendez-vous → clés → emménagement) est gardé dans l'ordre et étiré de 4 %,
+pour que son dernier plan tombe pile sur le drop (41,75 s). Il est habillé à la charte : logo, accroche, les 3 phrases,
++20 banques, étude gratuite / 48h / sans engagement. Ensuite viennent « Appelle Vincent » avec le QR code, puis la signature et les mentions légales.
+
+```bash
+cd src
+./prep7.sh                       # images du film -> frames7/v (rushes/v7_film.mp4)
+CLIP=clip7.html node render4.js ../MAQUETTE-v7-film-habille.mp4 musique5.wav
+```
