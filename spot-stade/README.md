@@ -171,3 +171,16 @@ cd src
 ./prep9.sh                       # montage -> frames9/v + musique9.wav (45 s)
 CLIP=clip9.html node render4.js ../MAQUETTE-v9-place-stanislas-45s.mp4 musique9.wav
 ```
+
+## Version 10 — zoom Terre → place Stanislas (45 s)
+
+Identique à la v9, sauf que les 8 premières secondes (la vue aérienne en time-lapse) sont remplacées par un zoom IA :
+l'espace → la France → les nuages → la Lorraine → Nancy → la place Stanislas, avec un « boum » à l'atterrissage (7 s).
+Le zoom a été généré par Higgsfield Seedance 2.5, avec `hf/start_terre.png` comme première image et `hf/end_place_aerienne.jpg`
+(image extraite du film d'origine) comme dernière image ; le résultat est `hf/zoom_terre_place.mp4`.
+
+```bash
+cd src
+./prep10.sh                      # zoom + montage -> frames10/v (musique9.wav : voir prep9.sh)
+CLIP=clip10.html node render4.js ../MAQUETTE-v10-zoom-terre-45s.mp4 musique9.wav
+```
