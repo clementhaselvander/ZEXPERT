@@ -184,3 +184,17 @@ cd src
 ./prep10.sh                      # zoom + montage -> frames10/v (musique9.wav : voir prep9.sh)
 CLIP=clip10.html node render4.js ../MAQUETTE-v10-zoom-terre-45s.mp4 musique9.wav
 ```
+
+## Version 11 — zoom mixte IA + satellites (45 s)
+
+L'ouverture combine le 1er zoom IA (l'espace → la France → les nuages, `hf/zoom_terre_place.mp4`) et de vraies images satellites
+(sortie des nuages → la Lorraine → Nancy → la place vue du ciel, `hf/zoom_sat.mp4`, généré par `src/zoom_sat.py`
+à partir de Sentinel-2 cloudless 2016 by EOX, CC BY 4.0, et des orthophotos IGN, Licence Ouverte). Le résultat est `hf/zoom_mix.mp4` (`src/zoom12.sh`).
+Suivent 1 s de la vraie vue aérienne de la place (le « boum »), puis le montage de la v9. La mention des sources s'affiche pendant la partie satellite.
+
+```bash
+cd src
+python3 zoom_sat.py /tmp/zoomsat /tmp/tuiles && ffmpeg -framerate 30 -i /tmp/zoomsat/%04d.jpg -c:v libx264 -crf 16 -pix_fmt yuv420p ../hf/zoom_sat.mp4
+./zoom12.sh && ./prep11.sh
+CLIP=clip11.html node render4.js ../MAQUETTE-v11-zoom-mix-45s.mp4 musique9.wav
+```
