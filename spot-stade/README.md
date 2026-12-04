@@ -215,3 +215,13 @@ cd src
 TUILES=/tmp/tuiles ./prep12.sh   # plongeon + intro + plan drone + reste de la v11 -> frames12/v
 CLIP=clip12.html node render4.js ../MAQUETTE-v12-transition-place-45s.mp4 musique9.wav
 ```
+
+### Version 12 + signature HVD Web (48 s)
+
+Le spot v12 complet (45 s), puis la signature HVD Web de 3 s (`src/rushes/hvd_outro.mp4`, non versionnée),
+avec un fondu de 0,4 s ; la musique continue sous la signature (son propre de la signature non utilisé).
+
+```bash
+cd src
+./outro12.sh                     # -> ../MAQUETTE-v12-signature-48s.mp4 (nécessite la v12 rendue)
+```
