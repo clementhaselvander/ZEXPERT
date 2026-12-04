@@ -236,3 +236,15 @@ cd src
 CLIP=clip6.html node render4.js ../MAQUETTE-v6-match-du-credit.mp4 musique5.wav
 ./outro6.sh                      # -> ../MAQUETTE-v6-signature-57s.mp4 (morceau dans rushes/gangstas_paradise.mp4)
 ```
+
+### Version 6 en 50 s (avec signature)
+
+`clip6b.html` = `clip6.html` avec un remappage du temps : 3 mesures entières sont retirées
+(la 2ᵉ mesure de « Il vous faut un coach », la mesure « Voici sa tactique » et la dernière mesure de la carte finale).
+La musique démarre 2 mesures plus tard dans le morceau, si bien que le terrain et le drop (« BUUUT », 36,53 s) restent calés.
+Durée : 46,96 s + 3 s de signature = 49,96 s.
+
+```bash
+cd src
+./outro6b.sh                     # -> ../MAQUETTE-v6-50s-signature.mp4 (et ../MAQUETTE-v6-50s-sans-signature.mp4)
+```

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Z'Expert — « Le match du crédit », version 50 s avec signature (spot stade)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;0,800;0,900;1,800;1,900&display=block" rel="stylesheet">
+<style>
+  :root{ --teal:#109DBB; --teal2:#2BC0E0; --gold:#F4D44D; --navy:#0B2533; --deep:#071A24; --red:#E5484D; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--deep)}
+  body{font-family:'Montserrat',sans-serif;color:#fff}
+  #stage{position:absolute;inset:0;overflow:hidden}
+  .sec{position:absolute;inset:0;display:none}
+  .a{position:absolute;opacity:0;will-change:transform,opacity}
+  .big{font-weight:900;font-style:italic;text-transform:uppercase;line-height:.95;letter-spacing:-1px}
+  .chip{display:inline-block;background:var(--gold);color:var(--navy);padding:10px 34px 14px;transform:skewX(-10deg);font-weight:900;font-style:italic;text-transform:uppercase;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+  .chip>span{display:inline-block;transform:skewX(10deg)}
+  .chip.teal{background:var(--teal);color:#fff}
+
+  /* fond stade de nuit */
+  .night{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%, #0F4A5E 0%, var(--deep) 60%)}
+  .beam{position:absolute;top:-200px;width:520px;height:1500px;background:linear-gradient(to bottom,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);filter:blur(10px);transform-origin:top center}
+
+  /* tableau d'affichage */
+  .board{position:absolute;left:50%;width:1320px;margin-left:-660px;background:linear-gradient(#0A2430,#061820);border-radius:28px;border:6px solid #133B4B;box-shadow:0 0 0 3px #000 inset,0 40px 90px rgba(0,0,0,.6);padding:26px 40px 34px}
+  .board .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:30px;letter-spacing:5px;color:var(--teal2)}
+  .board .clock{background:#000;color:var(--gold);padding:4px 18px;border-radius:8px;font-size:34px;letter-spacing:3px;font-weight:900}
+  .board .row{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+  .board .team{width:420px;text-align:center;font-weight:900;font-size:58px;letter-spacing:2px}
+  .board .sc{display:flex;align-items:center;gap:30px}
+  .digit{width:170px;height:200px;background:#000;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:180px;color:var(--gold);text-shadow:0 0 30px rgba(244,212,77,.6);box-shadow:inset 0 0 0 3px #1D3F4D}
+  .dash{width:44px;height:14px;background:var(--gold);border-radius:4px;box-shadow:0 0 20px rgba(244,212,77,.6)}
+
+  /* cartes joueurs adverses */
+  .pcard{position:absolute;width:330px;height:430px;border-radius:26px;background:linear-gradient(160deg,#16303B,#0B1D25);border:3px solid rgba(229,72,77,.6);box-shadow:0 30px 60px rgba(0,0,0,.5);text-align:center;padding-top:40px}
+  .pcard .ic{width:140px;height:140px;border-radius:50%;margin:0 auto 26px;background:rgba(229,72,77,.15);border:3px solid var(--red);display:flex;align-items:center;justify-content:center}
+  .pcard .nm{font-weight:900;font-size:36px;line-height:1.1;text-transform:uppercase}
+  .pcard .tg{margin-top:14px;font-weight:800;font-size:22px;letter-spacing:4px;color:var(--red)}
+  .coach{border-color:var(--gold);background:linear-gradient(160deg,#127F98,#0B4F60)}
+
+  /* terrain */
+  #pitch{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:1700px 540px}
+  .tok{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;border:6px solid var(--gold);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+  .opp{position:absolute;width:150px;margin-left:-75px;text-align:center}
+  .opp .c{width:70px;height:70px;border-radius:50%;margin:0 auto;background:var(--red);border:5px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:30px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+  .opp .l{margin-top:8px;font-weight:900;font-size:20px;text-transform:uppercase;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+  .bank{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;background:#fff;border:5px solid var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+  .ball{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff 0 55%,#d9e3e8 100%);box-shadow:0 6px 14px rgba(0,0,0,.4)}
+  .ball::after{content:'';position:absolute;left:14px;top:14px;width:18px;height:18px;background:#0B2533;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+  .banner{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center}
+  .banner .in{display:flex;align-items:center;gap:26px;background:rgba(7,26,36,.88);border-left:12px solid var(--gold);padding:22px 46px 24px 30px;border-radius:0 24px 24px 0;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .banner .n{width:84px;height:84px;border-radius:50%;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:40px}
+  .banner .t{font-weight:900;font-size:62px;text-transform:uppercase;font-style:italic;letter-spacing:-1px}
+  .banner .t b{color:var(--gold)}
+  .lbl{position:absolute;transform:translate(-50%,0);font-weight:900;font-size:26px;text-transform:uppercase;background:var(--navy);padding:6px 16px;border-radius:10px;border:3px solid var(--gold);white-space:nowrap}
+
+  /* but */
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:90}
+  .conf{position:absolute;width:18px;height:30px;border-radius:3px}
+  .logo{position:relative;display:inline-block;font-weight:900;color:var(--teal);letter-spacing:8px;line-height:1}
+  .logo .bar{position:absolute;left:-4%;bottom:6%;height:34%;width:0;background:var(--gold);transform:skewY(-2deg) rotate(-1.5deg);z-index:0}
+  .logo .w{position:relative;z-index:1}
+  .qr{background:#fff;border-radius:26px;padding:20px 20px 12px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+  .qr img{width:260px;height:260px;display:block}
+  .qr div{font-weight:900;font-size:23px;color:var(--navy);text-transform:uppercase;margin-top:6px;line-height:1.2}
+  #legal{position:absolute;left:0;right:0;bottom:0;height:46px;line-height:46px;text-align:center;font-size:19px;font-weight:600;color:#9FB5C0;background:var(--deep);opacity:0;z-index:70}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="night"></div>
+  <div class="beam" id="beamL" style="left:120px"></div>
+  <div class="beam" id="beamR" style="right:120px"></div>
+
+  <!-- ===== A. 0 – 10.43 : le score + les adversaires ===== -->
+  <section class="sec" id="sA" data-s="0" data-e="10.435">
+    <div class="a board" id="board1" data-in="0.3" data-out="5.15" data-fx="drop" style="top:150px">
+      <div class="top"><span>NANCY · CRÉDIT IMMOBILIER</span><span class="clock">MI-TEMPS</span><span>MATCH EN COURS</span></div>
+      <div class="row">
+        <div class="team">VOUS</div>
+        <div class="sc"><div class="digit">0</div><div class="dash"></div><div class="digit">1</div></div>
+        <div class="team" style="color:var(--red)">LES BANQUES</div>
+      </div>
+    </div>
+    <div class="a big" data-in="2.0" data-out="5.15" data-fx="slam" style="left:0;right:0;top:720px;text-align:center;font-size:76px">
+      Votre projet immo est <span style="color:var(--gold)">mené au score&nbsp;?</span></div>
+
+    <div class="a big" data-in="5.3" data-out="10.35" data-fx="slam" style="left:0;right:0;top:90px;text-align:center;font-size:60px;color:var(--teal2)">En face, l'équipe adverse :</div>
+    <div class="a pcard" data-in="5.88" data-out="10.35" data-fx="flip" style="left:150px;top:300px">
+      <div class="ic"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+      <div class="nm">Taux<br>élevés</div><div class="tg">ATTAQUANT</div></div>
+    <div class="a pcard" data-in="7.18" data-out="10.35" data-fx="flip" style="left:575px;top:300px">
+      <div class="ic"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M9 12h6"/></svg></div>
+      <div class="nm">Assurance<br>trop chère</div><div class="tg">DÉFENSEUR</div></div>
+    <div class="a pcard" data-in="8.49" data-out="10.35" data-fx="flip" style="left:1000px;top:300px">
+      <div class="ic"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg></div>
+      <div class="nm">Dossier<br>refusé</div><div class="tg">GARDIEN</div></div>
+    <div class="a pcard" data-in="9.79" data-out="10.35" data-fx="flip" style="left:1425px;top:300px">
+      <div class="ic"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#E5484D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div>
+      <div class="nm">Pape&shy;rasse</div><div class="tg">MILIEU</div></div>
+  </section>
+
+  <!-- ===== B. 10.43 – 20.87 : le coach ===== -->
+  <section class="sec" id="sB" data-s="10.435" data-e="20.870">
+    <div class="a big" data-in="10.6" data-out="13.0" data-fx="slam" style="left:0;right:0;top:300px;text-align:center;font-size:120px">Il vous faut</div>
+    <div class="a" data-in="11.3" data-out="13.0" data-fx="pop" style="left:0;right:0;top:460px;text-align:center"><span class="chip" style="font-size:150px"><span>un coach&nbsp;!</span></span></div>
+    <div class="a pcard coach" data-in="15.75" data-out="18.24" data-fx="flip" style="left:250px;top:200px;width:420px;height:560px;padding-top:60px">
+      <div class="ic" style="width:190px;height:190px;background:rgba(244,212,77,.2);border-color:var(--gold)"><svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#F4D44D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M16 4l3-1M8 4L5 3"/></svg></div>
+      <div class="nm" style="font-size:52px">Z'EXPERT</div><div class="tg" style="color:var(--gold);font-size:26px">VOTRE COURTIER</div>
+      <div style="margin-top:24px;font-weight:800;font-size:24px;color:#DFF3F8">Nancy · +10 banques</div></div>
+    <div class="a big" data-in="16.2" data-out="18.24" data-fx="slam" style="left:780px;top:290px;font-size:96px">Votre coach<br>en <span style="color:var(--gold)">crédit</span><br><span style="color:var(--teal2)">immobilier</span></div>
+  </section>
+
+  <!-- ===== C. 20.87 – 41.75 : la tactique, sur le terrain ===== -->
+  <section class="sec" id="sC" data-s="20.870" data-e="41.75">
+    <div id="pitch">
+      <svg width="1920" height="1080" style="position:absolute;inset:0">
+        <defs><pattern id="str" width="240" height="1080" patternUnits="userSpaceOnUse"><rect width="120" height="1080" fill="#109DBB"/><rect x="120" width="120" height="1080" fill="#0E92AF"/></pattern></defs>
+        <rect width="1920" height="1080" fill="url(#str)"/>
+        <g fill="none" stroke="rgba(255,255,255,.85)" stroke-width="6">
+          <rect x="80" y="70" width="1760" height="940" rx="4"/>
+          <line x1="960" y1="70" x2="960" y2="1010"/>
+          <circle cx="960" cy="540" r="130"/>
+          <rect x="80" y="300" width="230" height="480"/><rect x="1610" y="300" width="230" height="480"/>
+          <rect x="80" y="420" width="90" height="240"/><rect x="1750" y="420" width="90" height="240"/>
+        </g>
+        <circle cx="960" cy="540" r="10" fill="#fff"/>
+        <!-- buts -->
+        <rect x="1840" y="455" width="50" height="170" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="6"/>
+        <rect x="30" y="455" width="50" height="170" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="6"/>
+        <g id="trails" fill="none" stroke="#F4D44D" stroke-width="7" stroke-linecap="round" stroke-dasharray="18 16"></g>
+        <path id="house" d="M 690 830 L 690 465 L 960 235 L 1230 465 L 1230 830 Z" fill="rgba(244,212,77,.12)" stroke="#F4D44D" stroke-width="9" stroke-linejoin="round"/>
+        <path id="runPath" d="M 160 540 C 420 300, 640 300, 800 520 S 1180 820, 1380 620 S 1640 420, 1860 540" fill="none" stroke="#F4D44D" stroke-width="10" stroke-linecap="round" stroke-dasharray="4000" stroke-dashoffset="4000"/>
+      </svg>
+      <div id="layer"></div>
+      <div class="ball" id="ball" style="left:960px;top:540px"></div>
+    </div>
+    <div id="dim" style="position:absolute;inset:0;background:rgba(7,26,36,.0)"></div>
+
+    <div class="banner a" data-in="21.0" data-out="26.0" data-fx="up"><div class="in"><div class="n">1</div><div class="t">Un montage de projet <b>sur mesure</b></div></div></div>
+    <div class="banner a" data-in="26.2" data-out="31.2" data-fx="up"><div class="in"><div class="n">2</div><div class="t">Un réseau bancaire <b>dynamique</b></div></div></div>
+    <div class="a" id="cnt20" data-in="27.4" data-out="31.2" data-fx="pop" style="right:150px;top:110px"><span class="chip" style="font-size:56px"><span>+10 banques</span></span></div>
+    <div class="banner a" data-in="31.45" data-out="38.9" data-fx="up"><div class="in"><div class="n">3</div><div class="t">Un accompagnement <b>de A à Z</b></div></div></div>
+    <div class="a big" data-in="31.5" data-out="38.9" data-fx="pop" style="left:110px;top:440px;font-size:110px;color:var(--gold);text-shadow:0 8px 20px rgba(0,0,0,.4)">A</div>
+    <div class="a big" data-in="31.5" data-out="38.9" data-fx="pop" style="left:1745px;top:290px;font-size:110px;color:var(--gold);text-shadow:0 8px 20px rgba(0,0,0,.4)">Z</div>
+    <div class="a" id="L1" data-in="32.3" data-out="38.9" data-fx="pop" style="left:0;top:0"><div class="lbl" style="left:470px;top:250px">Étude gratuite</div></div>
+    <div class="a" id="L2" data-in="33.6" data-out="38.9" data-fx="pop" style="left:0;top:0"><div class="lbl" style="left:800px;top:410px">Comparaison</div></div>
+    <div class="a" id="L3" data-in="34.9" data-out="38.9" data-fx="pop" style="left:0;top:0"><div class="lbl" style="left:1180px;top:840px">Négociation</div></div>
+    <div class="a" id="L4" data-in="36.2" data-out="38.9" data-fx="pop" style="left:0;top:0"><div class="lbl" style="left:1560px;top:370px">Signature</div></div>
+
+    <div class="a big" data-in="39.2" data-fx="slam" style="left:0;right:0;top:330px;text-align:center;font-size:78px;font-style:normal;text-shadow:0 10px 30px rgba(0,0,0,.5)">
+      Pour que ton prêt immobilier<br>soit <span style="color:var(--gold)">moins stressant…</span></div>
+  </section>
+
+  <!-- ===== D. 41.75 – 46.96 : BUT ! ===== -->
+  <section class="sec" id="sD" data-s="41.75" data-e="46.957">
+    <div id="confetti"></div>
+    <div class="a big" id="but" data-in="41.75" data-out="43.6" data-fx="boom" style="left:0;right:0;top:250px;text-align:center;font-size:330px;color:var(--gold);text-shadow:0 14px 0 #0B2533,0 30px 80px rgba(0,0,0,.6)">BUUUT&nbsp;!</div>
+    <div class="a board" id="board2" data-in="41.9" data-out="43.6" data-fx="up" style="top:690px;transform-origin:center;scale:.6">
+      <div class="row" style="margin-top:0">
+        <div class="team">VOUS</div>
+        <div class="sc"><div class="digit" id="d1">0</div><div class="dash"></div><div class="digit" id="d2">1</div></div>
+        <div class="team" style="color:var(--red)">LES BANQUES</div>
+      </div>
+    </div>
+    <div class="a big" data-in="43.6" data-fx="left" style="left:120px;top:210px;font-size:110px;font-style:normal">Appelle</div>
+    <div class="a big" data-in="43.9" data-fx="slam" style="left:110px;top:330px;font-size:205px;color:var(--gold);text-shadow:0 14px 0 #0B2533">Vincent&nbsp;!</div>
+    <div class="a" id="ph" data-in="44.6" data-fx="pop" style="left:120px;top:640px;transform-origin:left">
+      <span class="chip teal" style="font-size:96px;font-style:normal;letter-spacing:3px"><span>06 33 67 72 45</span></span></div>
+    <div class="a" data-in="44.3" data-fx="pop" style="right:150px;top:240px">
+      <div class="qr"><img src="qr_appel.png" alt=""><div>Scannez pour<br>appeler Vincent</div></div></div>
+    <div class="a" data-in="45.1" data-fx="up" style="left:130px;top:815px;font-weight:800;font-size:60px;letter-spacing:1px;color:#fff"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-0.12em;margin-right:.35em"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></svg>zexpert-courtage.com</div>
+  </section>
+
+  <!-- ===== E. 46.96 – fin : signature ===== -->
+  <section class="sec" id="sE" data-s="46.957" data-e="99">
+    <div class="a" data-in="47.0" data-fx="fade" style="inset:0;background:#fff"></div>
+    <div class="a" data-in="47.0" data-fx="slideL" style="right:0;top:0;width:760px;height:1080px;background:var(--teal);clip-path:polygon(36% 0,100% 0,100% 100%,0 100%)"></div>
+    <div class="a" data-in="47.1" data-fx="pop" style="right:240px;top:270px;width:430px;height:430px;border-radius:50%;border:110px solid var(--gold)"></div>
+    <div class="a" data-in="47.2" data-fx="zoom" style="left:150px;top:110px"><div class="logo" style="font-size:180px"><div class="bar" id="barE"></div><div class="w">Z'EXPERT</div></div></div>
+    <div class="a" data-in="47.7" data-fx="up" style="left:160px;top:320px;font-weight:800;font-style:italic;font-size:58px;color:var(--teal)">Accompagne vos financements</div>
+    <div class="a" data-in="48.1" data-fx="up" style="left:160px;top:430px;font-weight:700;font-size:36px;line-height:1.4;color:var(--navy);padding-left:26px;border-left:6px solid var(--gold)">
+      Votre coach en crédit immobilier à <b style="color:var(--teal)">Nancy</b>.<br>Étude gratuite · <b style="color:var(--teal)">réponse sous 48h</b> · sans engagement.</div>
+    <div class="a" data-in="48.6" data-fx="upbar" style="left:0;top:640px;width:1220px;height:170px;background:var(--navy);border-radius:0 90px 90px 0;display:flex;align-items:center;gap:30px;padding-left:150px">
+      <svg id="ringE" width="76" height="76" viewBox="0 0 24 24" fill="#F4D44D"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 013 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+      <div><div style="font-weight:800;font-size:30px;color:var(--gold);letter-spacing:3px;text-transform:uppercase">Appelle Vincent</div>
+      <div style="font-weight:900;font-size:92px;letter-spacing:3px;line-height:1">06 33 67 72 45</div></div>
+    </div>
+    <div class="a" data-in="49.0" data-fx="up" style="left:160px;top:850px;font-weight:800;font-size:58px;letter-spacing:1px;color:var(--teal)"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-0.12em;margin-right:.35em"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></svg>zexpert-courtage.com</div>
+  </section>
+
+  <div id="legal">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. — SARL Z EXPERT · RCS Nancy 952 463 263 · ORIAS n° 24003114 · COBSP</div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const DUR = 54.8, BEAT = 60/92, PH = 0.012, BAR = 4*BEAT;
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,d)=>clamp((t-a)/d);
+const eOut=x=>1-Math.pow(1-clamp(x),3);
+const eBack=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const inout=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const $=id=>document.getElementById(id);
+const BANK='<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#109DBB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 21h18"/></svg>';
+
+// ---------- terrain : joueurs, banques, adversaires ----------
+const layer=$('layer');
+// 1) 11 joueurs : formation 4-3-3 -> forme de maison (sur mesure)
+const F433=[[200,540],[420,230],[420,430],[420,650],[420,850],[700,330],[700,540],[700,750],[1000,250],[1050,540],[1000,830]];
+const HOUSE=[[760,780],[960,780],[1160,780],[760,630],[1160,630],[760,480],[1160,480],[860,380],[1060,380],[960,290],[960,600]];
+const players=F433.map(()=>{const d=document.createElement('div');d.className='tok';layer.appendChild(d);return d;});
+// 2) banques pour les passes
+const BK=[[300,300],[560,820],[820,250],[1080,800],[1300,300],[1560,760],[1700,330],[480,560],[1200,560],[960,880]];
+const banks=BK.map(([x,y])=>{const d=document.createElement('div');d.className='bank';d.style.left=x+'px';d.style.top=y+'px';d.innerHTML=BANK;d.style.opacity=0;layer.appendChild(d);return d;});
+const ORDER=[7,0,2,3,4,1,9,8,5,6];
+const svgNS='http://www.w3.org/2000/svg';
+const trails=ORDER.slice(1).map((b,i)=>{const l=document.createElementNS(svgNS,'line');const a=BK[ORDER[i]],c=BK[b];
+  l.setAttribute('x1',a[0]);l.setAttribute('y1',a[1]);l.setAttribute('x2',a[0]);l.setAttribute('y2',a[1]);$('trails').appendChild(l);return {l,a,c};});
+// 3) adversaires sur le parcours A -> Z
+const OPP=[['T','Taux',620,330],['A','Assurance',980,700],['R','Refus',1290,640],['P','Paperasse',1560,480]];
+const opps=OPP.map(([c,l,x,y])=>{const d=document.createElement('div');d.className='opp';d.style.left=x+'px';d.style.top=(y-35)+'px';d.innerHTML=`<div class="c">${c}</div><div class="l">${l}</div>`;d.style.opacity=0;layer.appendChild(d);return d;});
+
+// ---------- confettis ----------
+let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const COLORS=['#F4D44D','#109DBB','#FFFFFF','#2BC0E0'];
+const conf=[...Array(140)].map(()=>{const d=document.createElement('div');d.className='conf';d.style.background=COLORS[Math.floor(rnd()*4)];$('confetti').appendChild(d);
+  return {d,x:960+(rnd()-.5)*300,y:600,vx:(rnd()-.5)*2600,vy:-900-rnd()*1500,r:rnd()*720,vr:(rnd()-.5)*1400,s:.6+rnd()*.8};});
+
+const secs=[...document.querySelectorAll('.sec')];
+const items=[...document.querySelectorAll('.a')];
+
+function anim(el,t){
+  const a=+el.dataset.in, out=el.dataset.out?+el.dataset.out:null, fx=el.dataset.fx;
+  const p=prog(t,a,.5), pb=eBack(p), po=eOut(p);
+  let o=po, tr='';
+  switch(fx){
+    case 'slam': tr=`translateY(${(1-pb)*70}px)`; break;
+    case 'up': tr=`translateY(${(1-po)*50}px)`; break;
+    case 'drop': tr=`translateY(${(1-pb)*-500}px)`; o=clamp(p*3); break;
+    case 'pop': tr=`scale(${.3+.7*pb})`; o=clamp(p*3); break;
+    case 'boom': { const q=prog(t,a,.35); tr=`scale(${3-2*eBack(q)}) rotate(${(1-eOut(q))*-8}deg)`; o=clamp(q*4); break; }
+    case 'flip': tr=`perspective(1200px) rotateY(${(1-pb)*90}deg)`; o=clamp(p*2.5); break;
+    case 'zoom': tr=`scale(${1.35-.35*eOut(prog(t,a,.45))})`; o=clamp(p*3); break;
+    case 'left': tr=`translateX(${(1-pb)*-700}px)`; o=clamp(p*3); break;
+    case 'slideL': tr=`translateX(${(1-eOut(prog(t,a,.6)))*900}px)`; o=1*(t>=a); break;
+    case 'upbar': tr=`translateX(${(1-eOut(prog(t,a,.6)))*-1300}px)`; o=1*(t>=a); break;
+    case 'fade': o=po; break;
+  }
+  if(out!==null){ const q=prog(t,out-.25,.25); o*=1-q; tr+=` scale(${1+.12*q})`; }
+  el.style.opacity=o; el.style.transform=tr;
+}
+
+async function render(t){
+  secs.forEach(s=>{ s.style.display=(t>=+s.dataset.s && t<+s.dataset.e)?'block':'none'; });
+  items.forEach(el=>anim(el,t));
+  const beat=(t-PH)/BEAT, bp=beat-Math.floor(beat);       // phase dans le temps
+  const kick=Math.exp(-bp*6);                              // pulsation sur chaque temps
+
+  // projecteurs qui balaient, pulsent sur le rythme
+  const sw=Math.sin(t*0.8)*14;
+  $('beamL').style.transform=`rotate(${18+sw}deg)`; $('beamR').style.transform=`rotate(${-18-sw}deg)`;
+  const showBeams = t<20.87 || t>=41.75 && t<46.957;
+  $('beamL').style.opacity=$('beamR').style.opacity = showBeams ? (.55+.45*kick) : 0;
+
+  // tableau : petit « tilt » sur les temps
+  if(t<5.2) $('board1').style.transform+=` scale(${1+.015*kick})`;
+
+  // ---- terrain ----
+  if(t>=20.87 && t<41.75){
+    // 1. formation -> maison
+    const k=inout(prog(t,21.6,2.2)), hide=1-prog(t,25.9,.3);
+    players.forEach((d,i)=>{const [x0,y0]=F433[i],[x1,y1]=HOUSE[i];
+      const j=inout(prog(t,21.6+i*.08,2.0));
+      d.style.left=lerp(x0,x1,j)+'px'; d.style.top=lerp(y0,y1,j)+'px';
+      d.style.opacity=prog(t,20.95,.3)*hide; d.style.transform=`scale(${1+.12*kick})`;});
+    { const h=$('house'), HL=h.getTotalLength(), hp=inout(prog(t,23.4,1.4));
+      h.style.strokeDasharray=HL+' '+HL; h.style.strokeDashoffset=HL*(1-hp); h.style.opacity=(t>=23.4?1:0)*hide; h.style.fillOpacity=prog(t,24.6,.4); }
+    // 2. passes entre banques
+    banks.forEach((d,i)=>{const t0=26.2+i*.12; d.style.opacity=prog(t,t0,.25)*(1-prog(t,31.1,.25)); d.style.transform=`scale(${.4+.6*eBack(prog(t,t0,.4))})`;});
+    const PS=26.9, PD=BEAT;  // une passe par temps
+    let bx=960, by=540;
+    trails.forEach((tr,i)=>{const p=inout(prog(t,PS+i*PD,PD*.85));
+      tr.l.setAttribute('x2',lerp(tr.a[0],tr.c[0],p)); tr.l.setAttribute('y2',lerp(tr.a[1],tr.c[1],p));
+      tr.l.style.opacity=1-prog(t,31.1,.25);
+      if(t>=PS+i*PD) {bx=lerp(tr.a[0],tr.c[0],p); by=lerp(tr.a[1],tr.c[1],p);} });
+    if(t<PS){ bx=BK[ORDER[0]][0]; by=BK[ORDER[0]][1]; }
+    // 3. course de A à Z le long du tracé, les adversaires sont dribblés
+    const path=$('runPath'), L=path.getTotalLength();
+    const rp=inout(prog(t,31.6,7.2));
+    path.style.strokeDasharray=L+' '+L; path.style.strokeDashoffset = t>=31.4 ? L*(1-rp) : L;
+    if(t>=31.4){ const pt=path.getPointAtLength(L*rp); bx=pt.x; by=pt.y; }
+    opps.forEach((d,i)=>{const pass=31.6+7.2*[.25,.5,.68,.85][i];
+      d.style.opacity=prog(t,31.5+i*.15,.3)*(1-prog(t,pass,.3));
+      d.style.transform=`translateY(${prog(t,pass,.3)*60}px) rotate(${prog(t,pass,.3)*-50}deg)`;});
+    // pré-drop : le tir se prépare (zoom vers le but, ballon sur le point de penalty)
+    const z=inout(prog(t,38.9,2.8));
+    if(t>=38.9){ bx=lerp(bx,1650,z); by=lerp(by,540,z); }
+    $('pitch').style.transform=`scale(${1+.5*z})`;
+    $('dim').style.background=`rgba(7,26,36,${.55*prog(t,39.1,.4)})`;
+    const bob = t>=38.9 ? 0 : -10*kick;
+    $('ball').style.left=bx+'px'; $('ball').style.top=(by+bob)+'px';
+    $('ball').style.transform=`rotate(${t*400}deg)`;
+  }
+
+  // ---- BUT ----
+  if(t>=41.75 && t<46.957){
+    const dt=t-41.75;
+    conf.forEach(c=>{const x=c.x+c.vx*dt*.5, y=c.y+c.vy*dt+900*dt*dt;
+      c.d.style.left=x+'px'; c.d.style.top=y+'px'; c.d.style.transform=`rotate(${c.r+c.vr*dt}deg) scale(${c.s})`;
+      c.d.style.opacity=1-prog(dt,3.5,1);});
+    $('d1').textContent = t>=42.4 ? '1' : '0';
+    $('d2').textContent = t>=42.9 ? '0' : '1';
+    $('d1').style.transform=`scale(${1+.3*Math.exp(-Math.max(0,t-42.4)*6)*(t>=42.4)})`;
+    $('but').style.transform+=` translate(${Math.sin(t*90)*6*Math.exp(-dt*3)}px,${Math.cos(t*80)*6*Math.exp(-dt*3)}px)`;
+    $('ph').style.transform+=` scale(${1+.04*kick*(t>45)})`;
+  }
+  // flash blanc sur le but
+  $('flash').style.opacity = t>=41.75 ? .95*(1-prog(t,41.75,.5)) : 0;
+
+  // ---- fin ----
+  $('barE').style.width=(inout(prog(t,47.6,.5))*108)+'%';
+  const rg=(t>49)?Math.sin(t*40)*10*Math.max(0,Math.sin((t-49)*2.5)):0;
+  $('ringE').style.transform=`rotate(${rg}deg)`;
+  $('legal').style.opacity = t>=46.957 ? prog(t,48.5,.5) : 0;
+  await Promise.all([...document.querySelectorAll('img')].filter(i=>i.offsetParent!==null).map(i=>i.decode().catch(()=>{})));
+}
+// ---- version 50 s : on saute 2 mesures (fin de « Il vous faut un coach » et « Voici sa tactique »)
+// et la dernière mesure de la carte finale ; le temps du montage (tn) est converti en temps d'origine.
+const MES = 4*60/92;
+const SEGS = [[0, 5*MES, 0], [5*MES, 6*MES, MES], [6*MES, 18*MES, 2*MES]];   // [début, fin, décalage]
+const DUR50 = 18*MES;                                                         // 46,96 s (+ 3 s de signature = 49,96 s)
+function mapT(tn){ for(const [a,b,d] of SEGS){ if(tn<b) return tn+d; } return tn+2*MES; }
+const renderOld = render;
+window.render = tn => renderOld(mapT(tn)); window.DUR = DUR50;
+if(!/render=1/.test(location.search)){
+  const t0=performance.now();
+  (async function loop(){ await window.render(((performance.now()-t0)/1000)%DUR50); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>
