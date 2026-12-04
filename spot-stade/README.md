@@ -225,3 +225,14 @@ avec un fondu de 0,4 s ; la musique continue sous la signature (son propre de la
 cd src
 ./outro12.sh                     # -> ../MAQUETTE-v12-signature-48s.mp4 (nécessite la v12 rendue)
 ```
+
+### Version 6 mise à jour + signature HVD Web (57,8 s)
+
+`clip6.html` : « +10 banques », site zexpert-courtage.com sous chaque numéro, QR code retiré de la carte de visite finale
+(il reste sur l'écran « Appelle Vincent »). Puis la signature HVD Web de 3 s, fondu de 0,4 s, musique prolongée sous la signature.
+
+```bash
+cd src
+CLIP=clip6.html node render4.js ../MAQUETTE-v6-match-du-credit.mp4 musique5.wav
+./outro6.sh                      # -> ../MAQUETTE-v6-signature-57s.mp4 (morceau dans rushes/gangstas_paradise.mp4)
+```
