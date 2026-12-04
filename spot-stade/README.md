@@ -191,6 +191,7 @@ L'ouverture combine le 1er zoom IA (l'espace → la France → les nuages, `hf/z
 (sortie des nuages → la Lorraine → Nancy → la place vue du ciel, `hf/zoom_sat.mp4`, généré par `src/zoom_sat.py`
 à partir de Sentinel-2 cloudless 2016 by EOX, CC BY 4.0, et des orthophotos IGN, Licence Ouverte). Le résultat est `hf/zoom_mix.mp4` (`src/zoom12.sh`).
 Suivent 1 s de la vraie vue aérienne de la place (le « boum »), puis le montage de la v9. La mention des sources s'affiche pendant la partie satellite.
+Chiffre « +10 banques » ; le site zexpertnancy.fr est affiché sous chaque numéro de téléphone.
 
 ```bash
 cd src
