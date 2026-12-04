@@ -199,3 +199,19 @@ python3 zoom_sat.py /tmp/zoomsat /tmp/tuiles && ffmpeg -framerate 30 -i /tmp/zoo
 ./zoom12.sh && ./prep11.sh
 CLIP=clip11.html node render4.js ../MAQUETTE-v11-zoom-mix-45s.mp4 musique9.wav
 ```
+
+## Version 12 — transition plus fluide vers la place Stanislas (45 s)
+
+Même spot que la v11 ; seule la transition « Nancy vue du ciel → place Stanislas » change :
+- le segment satellite est re-rendu par `src/zoom_plonge.py` (3,8 → 7,83 s) : la vue tourne de 25° pour s'aligner sur l'axe
+  hôtel de ville → statue → arc Héré (celui du plan drone), ralentit au-dessus de la ville puis **accélère** (plongeon),
+  bascule de 30° vers l'avant, avec un flou de vitesse progressif ; la statue finit à la place qu'elle occupe dans le plan drone ;
+- les couleurs se réchauffent progressivement vers celles du plan drone (`src/grade_plonge.py`) ;
+- la coupe tombe à 7,83 s, sur le temps fort (début de mesure), avec un flash court ;
+- zoom IA et plan drone sont à leur vitesse d'origine (pas d'étirement) ; la suite du montage est celle de la v11.
+
+```bash
+cd src
+TUILES=/tmp/tuiles ./prep12.sh   # plongeon + intro + plan drone + reste de la v11 -> frames12/v
+CLIP=clip12.html node render4.js ../MAQUETTE-v12-transition-place-45s.mp4 musique9.wav
+```
