@@ -19,7 +19,7 @@ S1 = 7.0 * R                               # 7 px par mètre à la fin (la place
 EOX = 'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless_3857/default/g/{z}/{y}/{x}.jpg'
 IGN = ('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS'
        '&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&FORMAT=image/jpeg')
-ZMIN, ZIGN, ZMAX = 5, 13, 19               # EOX de 5 à 12, IGN de 13 à 19
+ZMIN, ZIGN, ZMAX = 5, 14, 19               # EOX de 5 à 13, IGN de 14 à 19
 CTX = ssl.create_default_context(cafile=os.environ.get('SSL_CERT_FILE', '/root/.ccr/ca-bundle.crt')
                                  if os.path.exists('/root/.ccr/ca-bundle.crt') else None)
 
