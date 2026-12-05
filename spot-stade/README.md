@@ -271,3 +271,19 @@ tombe à 20 s, sur « Le meilleur taux, c'est notre but ! ». Puis la signature 
 cd src
 ./outro1b.sh                     # -> ../MAQUETTE-v1-30s-signature.mp4 (et ../MAQUETTE-v1-30s-sans-signature.mp4)
 ```
+
+## Version 13 — « Nancy en vrai » (47 s + signature = 50 s)
+
+Reprise du spot n°1 (Stanislas descend de son piédestal), allongé et calé sur Gangsta's Paradise **depuis le début** (92 bpm) :
+- 0 – 10,4 s : 4 plans réels de Nancy (vidéos téléphone, `src/rushes/nancy/`, non versionnées), 1 mesure chacun :
+  « Nancy. » / « Ses places, ses rues… » / « Ici, tout le monde a un projet. » / « Acheter, construire, investir… » ;
+- 10,4 – 37,2 s : l'histoire de la v1 recalée sur les mesures (« +10 banques ») ;
+- 37,2 – 41,75 s : la statue qui pointe (film place Stanislas), « Pour que ton prêt immobilier soit moins stressant… » ;
+- 41,75 s (drop) : la statue fait « appelle-moi » — « Appelle Vincent ! », numéro, site, QR code, mentions légales ;
+- puis la signature HVD Web (3 s).
+
+```bash
+cd src
+./fond13.sh                      # fond vidéo -> fond13.mp4
+./outro13.sh                     # -> ../MAQUETTE-v13-nancy-50s-signature.mp4 (et la version 47 s sans signature)
+```

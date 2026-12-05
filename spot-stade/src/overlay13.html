@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Z'Expert — v13 « Nancy en vrai », 47 s (calque animé)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,800;1,900&display=block" rel="stylesheet">
+<style>
+  :root{ --teal:#109DBB; --teal2:#2BC0E0; --gold:#F4D44D; --navy:#08101E; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
+  body{font-family:'Montserrat',sans-serif;color:#fff}
+  /* aperçu navigateur : la vidéo de fond derrière */
+  #bgv{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;display:none}
+  .preview #bgv{display:block}
+  #stage{position:absolute;inset:0}
+  .a{position:absolute;opacity:0;will-change:transform,opacity}
+  .big{font-weight:900;font-style:italic;text-transform:uppercase;line-height:.95;letter-spacing:-1px;
+       text-shadow:0 6px 0 rgba(0,0,0,.35), 0 14px 40px rgba(0,0,0,.55)}
+  .chip{display:inline-block;background:var(--gold);color:var(--navy);padding:10px 28px 12px;transform:skewX(-10deg);
+        font-weight:900;font-style:italic;text-transform:uppercase;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .chip.teal{background:var(--teal);color:#fff}
+  .chip > span{display:inline-block;transform:skewX(10deg)}
+  .gold{color:var(--gold)} .tealc{color:var(--teal2)}
+  .shade{position:absolute;opacity:0}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0}
+  #bug{position:absolute;right:56px;top:44px;opacity:0;font-weight:900;font-size:40px;letter-spacing:3px;
+       padding:8px 18px;background:rgba(8,16,30,.55);border-left:6px solid var(--gold)}
+  #bug b{color:var(--teal2)}
+  .logo{position:relative;display:inline-block;font-weight:900;color:#fff;letter-spacing:12px;line-height:1}
+  .logo .hl{position:absolute;left:-3%;height:28%;bottom:2%;background:var(--gold);transform:skewY(-1.5deg);z-index:0;width:0}
+  .logo .w{position:relative;z-index:1;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .logo .w b{color:var(--teal2)}
+  #arrow{position:absolute}
+</style>
+</head>
+<body>
+<video id="bgv" src="fond13.mp4" muted></video>
+<div id="stage">
+  <!-- dégradés pour lisibilité -->
+  <div class="shade" id="shTop" style="left:0;right:0;top:0;height:520px;background:linear-gradient(to bottom,rgba(8,16,30,.65),transparent)"></div>
+  <div class="shade" id="shBot" style="left:0;right:0;bottom:0;height:560px;background:linear-gradient(to top,rgba(8,16,30,.75),transparent)"></div>
+  <div class="shade" id="shLeft" style="left:0;top:0;bottom:0;width:1100px;background:linear-gradient(to right,rgba(8,16,30,.7),transparent)"></div>
+
+  <!-- 0 : 0 – 10.43  Nancy en vrai (4 plans réels, 1 mesure chacun) -->
+  <div class="a big" id="o0" data-in="0.3" data-out="10.3" data-fx="slam" style="left:90px;top:90px;font-size:44px;letter-spacing:6px;font-style:normal;font-weight:800">
+    <span class="chip teal" style="font-size:40px"><span>Nancy · Mi-temps</span></span></div>
+  <div class="a big" data-in="0.5" data-out="2.5" data-fx="slam" style="left:90px;bottom:120px;font-size:180px">Nancy.</div>
+  <div class="a big" data-in="2.75" data-out="5.1" data-fx="slam" style="left:90px;bottom:120px;font-size:110px">Ses places,<br><span class="gold">ses rues…</span></div>
+  <div class="a big" data-in="5.35" data-out="7.7" data-fx="slam" style="left:90px;bottom:120px;font-size:110px">Ici, tout le monde<br>a <span class="gold">un projet.</span></div>
+  <div class="a big" data-in="7.95" data-out="10.3" data-fx="slam" style="left:90px;bottom:120px;font-size:110px">Acheter, construire,<br><span class="gold">investir…</span></div>
+
+  <!-- A : 10.43 – 15.65  la statue descend -->
+  <div class="a big" id="a2" data-in="11.2" data-out="15.55" data-fx="slam" style="left:90px;bottom:120px;font-size:104px">
+    Même Stanislas<br>descend de son<br><span class="gold">piédestal&nbsp;!</span></div>
+
+  <!-- B : 15.65 – 20.87  il traverse la place -->
+  <div class="a big" id="b1" data-in="16.0" data-out="20.77" data-fx="slam" style="left:0;right:0;top:110px;text-align:center;font-size:84px">
+    Votre projet immobilier&nbsp;?</div>
+  <div class="a" id="b2" data-in="17.3" data-out="20.77" data-fx="pop" style="left:0;right:0;top:225px;text-align:center">
+    <span class="chip" style="font-size:80px;white-space:nowrap"><span>On va chercher le meilleur taux</span></span></div>
+
+  <!-- C : 20.87 – 26.09  vers l'Arc Héré -->
+  <div class="a big" id="c1" data-in="21.1" data-out="25.99" data-fx="zoom" style="left:0;right:0;top:90px;text-align:center;font-size:260px">
+    <span class="gold">+</span><span id="cnt">10</span></div>
+  <div class="a big" id="c2" data-in="21.75" data-out="25.99" data-fx="slam" style="left:0;right:0;top:350px;text-align:center;font-size:76px">
+    banques <span class="tealc">mises en concurrence</span></div>
+
+  <!-- D : 26.09 – 31.30  les grilles dorées -->
+  <div class="a" id="d1" data-in="26.35" data-out="31.2" data-fx="left" style="left:90px;top:120px">
+    <span class="chip" style="font-size:150px"><span>0€ de frais</span></span></div>
+  <div class="a" id="d2" data-in="27.7" data-out="31.2" data-fx="right" style="right:90px;top:340px">
+    <span class="chip teal" style="font-size:110px"><span>Réponse en 48h</span></span></div>
+
+  <!-- E : 31.30 – 37.17  gros plan, il pointe du doigt -->
+  <div class="a big" id="e1" data-in="31.6" data-out="37.07" data-fx="slam" style="left:80px;top:120px;font-size:78px">
+    Le meilleur taux,</div>
+  <div class="a" id="e2" data-in="32.5" data-out="37.07" data-fx="pop" style="left:80px;top:225px">
+    <span class="chip" style="font-size:84px"><span>c'est notre but&nbsp;!</span></span></div>
+  <svg id="arrow" class="a" data-in="33.5" data-out="37.07" data-fx="fade" width="420" height="300" viewBox="0 0 420 300" style="left:110px;top:400px">
+    <path id="arrowPath" d="M40 40 C 120 180, 220 230, 360 250" fill="none" stroke="#F4D44D" stroke-width="14" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520"/>
+    <path id="arrowHead" d="M320 210 L370 252 L310 280" fill="none" stroke="#F4D44D" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+  </svg>
+
+  <!-- P : 37.17 – 41.75  la statue (film) : bandeau qui masque le sous-titre incrusté -->
+  <div class="a" id="band" data-in="37.17" data-fx="none" style="left:0;top:720px;width:1920px;height:360px;background:var(--navy);border-top:8px solid var(--gold)"></div>
+  <div class="a big" id="p1" data-in="37.35" data-out="41.7" data-fx="slam" style="left:0;right:0;top:770px;text-align:center;font-size:66px;font-style:normal;white-space:nowrap">
+    Pour que ton prêt immobilier soit</div>
+  <div class="a" id="p2" data-in="38.3" data-out="41.7" data-fx="pop" style="left:0;right:0;top:870px;text-align:center">
+    <span class="chip" style="font-size:80px"><span>moins stressant…</span></span></div>
+  <!-- logo (masque le logo incrusté du film) -->
+  <div class="a" id="logoTL" data-in="37.17" data-fx="none" style="left:22px;top:24px;width:470px;height:106px;background:#fff;border-radius:14px;padding:14px 22px;box-shadow:0 10px 30px rgba(0,0,0,.25)">
+    <div class="logo" style="font-size:44px;letter-spacing:4px"><div class="hl" id="hlTL" style="width:106%"></div><div class="w" style="color:var(--navy);text-shadow:none"><b>Z'</b>EXPERT</div></div>
+    <div style="font-weight:800;font-style:italic;font-size:19px;color:var(--teal);margin-top:6px">Accompagne vos financements</div></div>
+
+  <!-- Q : 41.75 – 46.96  le drop : « appelle-moi » -->
+  <div class="a big" id="q1" data-in="41.75" data-fx="slam" style="left:90px;top:745px;font-size:96px">Appelle <span class="gold">Vincent&nbsp;!</span></div>
+  <div class="a" id="q2" data-in="42.45" data-fx="pop" style="left:90px;top:860px;transform-origin:left">
+    <span class="chip" style="font-size:72px;font-style:normal;letter-spacing:2px"><span>06 33 67 72 45</span></span></div>
+  <div class="a" id="q3" data-in="43.1" data-fx="pop" style="left:820px;top:880px;font-size:50px;font-weight:800;letter-spacing:1px;transform-origin:left"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-0.12em;margin-right:.35em"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></svg>zexpert-courtage.com</div>
+  <div class="a" id="q4" data-in="43.6" data-fx="pop" style="right:70px;top:170px;transform-origin:center">
+    <div style="background:#fff;border-radius:26px;padding:18px 18px 12px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.35)"><img src="qr_appel.png" alt="" style="width:270px;height:270px;display:block">
+    <div style="font-weight:900;font-size:24px;color:var(--navy);text-transform:uppercase;margin-top:6px;line-height:1.2">Scannez pour<br>appeler Vincent</div></div></div>
+  <div class="a" id="q5" data-in="44.2" data-fx="fade" style="left:0;right:0;bottom:14px;text-align:center;font-size:19px;font-weight:600;line-height:1.45;color:#DCE6F0">
+    Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. — SARL Z EXPERT · RCS Nancy 952 463 263 · ORIAS n° 24003114 · COBSP</div>
+
+  <div id="bug"><b>Z'</b>EXPERT</div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const DUR = 46.956522;
+const CUTS = [10.435, 15.652, 20.870, 26.087, 31.304, 37.174, 41.75];
+const SOFT = [2.609, 5.217, 7.826];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,d)=>clamp((t-a)/d);
+const eOut=x=>1-Math.pow(1-clamp(x),3);
+const eBack=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const inout=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const $=id=>document.getElementById(id);
+const items=[...document.querySelectorAll('.a')];
+
+function render(t){
+  items.forEach(el=>{
+    const a=+el.dataset.in, out=el.dataset.out?+el.dataset.out:null, fx=el.dataset.fx;
+    const p=prog(t,a,.45), pb=eBack(p), po=eOut(p);
+    let o=po, tr='';
+    if(fx==='none'){ o=t>=a?1:0; }
+    if(fx==='slam'){ tr=`translateY(${(1-pb)*60}px) skewX(${(1-po)*-12}deg)`; }
+    if(fx==='pop'){ tr=`scale(${.4+.6*pb})`; o=clamp(p*3); }
+    if(fx==='zoom'){ tr=`scale(${1.6-.6*eOut(prog(t,a,.35))})`; o=clamp(p*3); }
+    if(fx==='left'){ tr=`translateX(${(1-pb)*-900}px)`; o=clamp(p*4); }
+    if(fx==='right'){ tr=`translateX(${(1-pb)*900}px)`; o=clamp(p*4); }
+    if(out!==null){ const q=prog(t,out-.18,.18); o*=1-q; tr+=` scale(${1+.15*q})`; }
+    el.style.opacity=o; el.style.transform=tr;
+  });
+
+  // dégradés de lisibilité par scène
+  const on=(a,b)=>clamp(prog(t,a,.3))*(1-prog(t,b-.2,.2));
+  $('shTop').style.opacity=Math.max(on(15.652,20.87),on(20.87,26.087),on(26.087,31.304));
+  $('shBot').style.opacity=Math.max(on(0,10.435),on(10.435,15.652));
+  $('shLeft').style.opacity=Math.max(on(0,15.652)*.6,on(31.304,37.174));
+
+  // flash blanc aux coupes (léger sur Nancy, fort sur le drop)
+  let f=0; CUTS.forEach(c=>{ if(t>=c) f=Math.max(f,(c==41.75?1:.85)*(1-prog(t,c,c==41.75?.45:.28))); });
+  SOFT.forEach(c=>{ if(t>=c) f=Math.max(f,.35*(1-prog(t,c,.22))); });
+  $('flash').style.opacity=f;
+
+  // compteur +10
+  $('cnt').textContent=Math.max(1,Math.round(10*eOut(prog(t,21.15,1.0))));
+
+  // flèche dessinée
+  $('arrowPath').setAttribute('stroke-dashoffset',520*(1-inout(prog(t,33.5,.6))));
+  $('arrowHead').setAttribute('opacity',prog(t,34.0,.15));
+
+  // numéro qui pulse
+  $('q2').style.transform+=` scale(${1+.04*Math.sin(Math.max(0,t-43.2)*6)*clamp(t-43.2)})`;
+
+  // logo discret en haut à droite pendant les plans IA de l'histoire
+  $('bug').style.opacity=clamp(prog(t,10.8,.4))*(1-prog(t,37.0,.15))*.95;
+}
+window.render=render; window.DUR=DUR;
+
+if(!/render=1/.test(location.search)){
+  document.body.classList.add('preview');
+  const v=$('bgv'); v.play();
+  (function loop(){ render(v.currentTime); requestAnimationFrame(loop); })();
+  v.addEventListener('ended',()=>{v.currentTime=0;v.play();});
+} else render(0);
+</script>
+</body>
+</html>
