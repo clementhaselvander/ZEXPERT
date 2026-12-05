@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Z'Expert — Spot stade (calque animé)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,800;0,900;1,800;1,900&display=block" rel="stylesheet">
+<style>
+  :root{ --teal:#109DBB; --teal2:#2BC0E0; --gold:#F4D44D; --navy:#08101E; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:transparent}
+  body{font-family:'Montserrat',sans-serif;color:#fff}
+  /* aperçu navigateur : la vidéo de fond derrière */
+  #bgv{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;display:none}
+  .preview #bgv{display:block}
+  #stage{position:absolute;inset:0}
+  .a{position:absolute;opacity:0;will-change:transform,opacity}
+  .big{font-weight:900;font-style:italic;text-transform:uppercase;line-height:.95;letter-spacing:-1px;
+       text-shadow:0 6px 0 rgba(0,0,0,.35), 0 14px 40px rgba(0,0,0,.55)}
+  .chip{display:inline-block;background:var(--gold);color:var(--navy);padding:10px 28px 12px;transform:skewX(-10deg);
+        font-weight:900;font-style:italic;text-transform:uppercase;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .chip.teal{background:var(--teal);color:#fff}
+  .chip > span{display:inline-block;transform:skewX(10deg)}
+  .gold{color:var(--gold)} .tealc{color:var(--teal2)}
+  .shade{position:absolute;opacity:0}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0}
+  #bug{position:absolute;right:56px;top:44px;opacity:0;font-weight:900;font-size:40px;letter-spacing:3px;
+       padding:8px 18px;background:rgba(8,16,30,.55);border-left:6px solid var(--gold)}
+  #bug b{color:var(--teal2)}
+  .logo{position:relative;display:inline-block;font-weight:900;color:#fff;letter-spacing:12px;line-height:1}
+  .logo .hl{position:absolute;left:-3%;height:28%;bottom:2%;background:var(--gold);transform:skewY(-1.5deg);z-index:0;width:0}
+  .logo .w{position:relative;z-index:1;text-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .logo .w b{color:var(--teal2)}
+  #arrow{position:absolute}
+</style>
+</head>
+<body>
+<video id="bgv" src="fond.mp4" muted></video>
+<div id="stage">
+  <!-- dégradés pour lisibilité -->
+  <div class="shade" id="shTop" style="left:0;right:0;top:0;height:520px;background:linear-gradient(to bottom,rgba(8,16,30,.65),transparent)"></div>
+  <div class="shade" id="shBot" style="left:0;right:0;bottom:0;height:560px;background:linear-gradient(to top,rgba(8,16,30,.75),transparent)"></div>
+  <div class="shade" id="shLeft" style="left:0;top:0;bottom:0;width:1100px;background:linear-gradient(to right,rgba(8,16,30,.7),transparent)"></div>
+
+  <!-- A : 0 – 4.6  la statue descend -->
+  <div class="a big" id="a1" data-in="0.3" data-out="4.5" data-fx="slam" style="left:90px;top:90px;font-size:44px;letter-spacing:6px;font-style:normal;font-weight:800">
+    <span class="chip teal" style="font-size:40px"><span>Nancy · Mi-temps</span></span></div>
+  <div class="a big" id="a2" data-in="1.6" data-out="4.5" data-fx="slam" style="left:90px;bottom:120px;font-size:104px">
+    Même Stanislas<br>descend de son<br><span class="gold">piédestal&nbsp;!</span></div>
+
+  <!-- B : 4.6 – 10  il traverse la place -->
+  <div class="a big" id="b1" data-in="5.0" data-out="9.9" data-fx="slam" style="left:0;right:0;top:110px;text-align:center;font-size:84px">
+    Votre projet immobilier&nbsp;?</div>
+  <div class="a" id="b2" data-in="6.4" data-out="9.9" data-fx="pop" style="left:0;right:0;top:225px;text-align:center">
+    <span class="chip" style="font-size:80px;white-space:nowrap"><span>On va chercher le meilleur taux</span></span></div>
+
+  <!-- C : 10 – 15  vers l'Arc Héré -->
+  <div class="a big" id="c1" data-in="10.25" data-out="14.9" data-fx="zoom" style="left:0;right:0;top:90px;text-align:center;font-size:260px">
+    <span class="gold">+</span><span id="cnt">10</span></div>
+  <div class="a big" id="c2" data-in="10.9" data-out="14.9" data-fx="slam" style="left:0;right:0;top:350px;text-align:center;font-size:76px">
+    banques <span class="tealc">mises en concurrence</span></div>
+
+  <!-- D : 15 – 20  les grilles dorées -->
+  <div class="a" id="d1" data-in="15.25" data-out="19.9" data-fx="left" style="left:90px;top:120px">
+    <span class="chip" style="font-size:150px"><span>0€ de frais</span></span></div>
+  <div class="a" id="d2" data-in="16.6" data-out="19.9" data-fx="right" style="right:90px;top:340px">
+    <span class="chip teal" style="font-size:110px"><span>Réponse en 48h</span></span></div>
+
+  <!-- E : 20 – 25  gros plan, il pointe du doigt -->
+  <div class="a big" id="e1" data-in="20.3" data-out="24.9" data-fx="slam" style="left:80px;top:120px;font-size:78px">
+    Le meilleur taux,</div>
+  <div class="a" id="e2" data-in="21.2" data-out="24.9" data-fx="pop" style="left:80px;top:225px">
+    <span class="chip" style="font-size:84px"><span>c'est notre but&nbsp;!</span></span></div>
+  <svg id="arrow" class="a" data-in="22.2" data-out="24.9" data-fx="fade" width="420" height="300" viewBox="0 0 420 300" style="left:110px;top:400px">
+    <path id="arrowPath" d="M40 40 C 120 180, 220 230, 360 250" fill="none" stroke="#F4D44D" stroke-width="14" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520"/>
+    <path id="arrowHead" d="M320 210 L370 252 L310 280" fill="none" stroke="#F4D44D" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
+  </svg>
+
+  <!-- F : 25 – 30.2  signature -->
+  <div class="a" id="f0" data-in="25.0" data-fx="fade" style="inset:0;background:rgba(8,16,30,.55)"></div>
+  <div class="a" id="f1" data-in="25.2" data-fx="zoom" style="left:0;right:560px;top:250px;text-align:center">
+    <div class="logo" style="font-size:190px"><div class="hl" id="hl"></div><div class="w"><b>Z'</b>EXPERT</div></div></div>
+  <div class="a big" id="f2" data-in="25.9" data-fx="slam" style="left:0;right:560px;top:500px;text-align:center;font-size:58px;font-style:normal;font-weight:800">
+    Votre courtier immobilier à <span class="gold">Nancy</span></div>
+  <div class="a" id="f3" data-in="26.6" data-fx="pop" style="left:0;right:560px;top:620px;text-align:center">
+    <span class="chip" style="font-size:64px"><span>06 33 67 72 45</span></span></div>
+  <div class="a" id="f4" data-in="27.2" data-fx="fade" style="left:0;right:560px;top:830px;text-align:center;font-size:34px;font-weight:800;letter-spacing:4px;text-transform:uppercase">
+    Étude gratuite · Réponse sous 48h · Sans engagement</div>
+  <div class="a" id="f5" data-in="27.6" data-fx="fade" style="left:0;right:0;bottom:36px;text-align:center;font-size:22px;font-weight:600;line-height:1.55;color:#DCE6F0">
+    Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.<br>
+    <span style="color:#9FB2C6">SARL Z EXPERT — RCS Nancy 952 463 263 — ORIAS n° 24003114 — COBSP</span></div>
+
+  <div class="a" id="f6" data-in="27.0" data-fx="pop" style="left:0;right:560px;top:735px;text-align:center;font-size:50px;font-weight:800;letter-spacing:1px"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="vertical-align:-0.12em;margin-right:.35em"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19"/></svg>zexpert-courtage.com</div>
+  <div class="a" id="f7" data-in="27.4" data-fx="pop" style="right:170px;top:330px;transform-origin:center">
+    <div style="background:#fff;border-radius:26px;padding:18px 18px 12px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.35)"><img src="qr_appel.png" alt="" style="width:290px;height:290px;display:block">
+    <div style="font-weight:900;font-size:25px;color:var(--navy);text-transform:uppercase;margin-top:6px;line-height:1.2">Scannez pour<br>appeler Vincent</div></div></div>
+  <div id="bug"><b>Z'</b>EXPERT</div>
+  <div id="flash"></div>
+</div>
+
+<script>
+const DUR = 30.2;
+const CUTS = [4.6, 10.0, 15.0, 20.0, 25.0];
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const prog=(t,a,d)=>clamp((t-a)/d);
+const eOut=x=>1-Math.pow(1-clamp(x),3);
+const eBack=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const inout=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const $=id=>document.getElementById(id);
+const items=[...document.querySelectorAll('.a')];
+
+function render(t){
+  items.forEach(el=>{
+    const a=+el.dataset.in, out=el.dataset.out?+el.dataset.out:null, fx=el.dataset.fx;
+    const p=prog(t,a,.45), pb=eBack(p), po=eOut(p);
+    let o=po, tr='';
+    if(fx==='slam'){ tr=`translateY(${(1-pb)*60}px) skewX(${(1-po)*-12}deg)`; }
+    if(fx==='pop'){ tr=`scale(${.4+.6*pb})`; o=clamp(p*3); }
+    if(fx==='zoom'){ tr=`scale(${1.6-.6*eOut(prog(t,a,.35))})`; o=clamp(p*3); }
+    if(fx==='left'){ tr=`translateX(${(1-pb)*-900}px)`; o=clamp(p*4); }
+    if(fx==='right'){ tr=`translateX(${(1-pb)*900}px)`; o=clamp(p*4); }
+    if(out!==null){ const q=prog(t,out-.18,.18); o*=1-q; tr+=` scale(${1+.15*q})`; }
+    el.style.opacity=o; el.style.transform=tr;
+  });
+
+  // dégradés de lisibilité par scène
+  const on=(a,b)=>clamp(prog(t,a,.3))*(1-prog(t,b-.2,.2));
+  $('shTop').style.opacity=Math.max(on(4.6,10),on(10,15),on(15,20));
+  $('shBot').style.opacity=on(0,4.6);
+  $('shLeft').style.opacity=Math.max(on(0,4.6),on(20,25));
+
+  // flash blanc à chaque coupe
+  let f=0; CUTS.forEach(c=>{ if(t>=c) f=Math.max(f,1-prog(t,c,.28)); });
+  $('flash').style.opacity=f*.85;
+
+  // compteur +20
+  $('cnt').textContent=Math.max(1,Math.round(10*eOut(prog(t,10.3,1.0))));
+
+  // flèche dessinée
+  $('arrowPath').setAttribute('stroke-dashoffset',520*(1-inout(prog(t,22.2,.6))));
+  $('arrowHead').setAttribute('opacity',prog(t,22.7,.15));
+
+  // logo
+  $('hl').style.width=(inout(prog(t,25.6,.5))*106)+'%';
+  $('f3').style.transform+=` scale(${1+.04*Math.sin(Math.max(0,t-27.2)*6)*clamp(t-27.2)})`;
+
+  // logo discret en haut à droite pendant les scènes vidéo
+  $('bug').style.opacity=clamp(prog(t,0.8,.4))*(1-prog(t,24.8,.2))*.95;
+}
+window.render=render; window.DUR=DUR;
+
+if(!/render=1/.test(location.search)){
+  document.body.classList.add('preview');
+  const v=$('bgv'); v.play();
+  (function loop(){ render(v.currentTime); requestAnimationFrame(loop); })();
+  v.addEventListener('ended',()=>{v.currentTime=0;v.play();});
+} else render(0);
+</script>
+</body>
+</html>

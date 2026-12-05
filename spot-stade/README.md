@@ -260,3 +260,14 @@ passe de 4 à 2 mesures (animations accélérées) et la carte finale perd sa de
 cd src
 ./outro5b.sh                     # -> ../MAQUETTE-v5-50s-signature.mp4 (et ../MAQUETTE-v5-50s-sans-signature.mp4)
 ```
+
+### Version 1 (30 s) remise à jour + signature HVD Web (33,2 s)
+
+`overlay1b.html` = `overlay.html` avec « +10 banques », le site zexpert-courtage.com et un QR code « Scannez pour appeler Vincent »
+sur l'écran final (bloc texte recentré à gauche). Musique : Gangsta's Paradise à partir de 21,75 s, si bien que le drop
+tombe à 20 s, sur « Le meilleur taux, c'est notre but ! ». Puis la signature HVD Web (3 s), la musique continue dessous.
+
+```bash
+cd src
+./outro1b.sh                     # -> ../MAQUETTE-v1-30s-signature.mp4 (et ../MAQUETTE-v1-30s-sans-signature.mp4)
+```
