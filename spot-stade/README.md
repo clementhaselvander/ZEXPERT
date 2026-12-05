@@ -248,3 +248,15 @@ Durée : 46,96 s + 3 s de signature = 49,96 s.
 cd src
 ./outro6b.sh                     # -> ../MAQUETTE-v6-50s-signature.mp4 (et ../MAQUETTE-v6-50s-sans-signature.mp4)
 ```
+
+### Version 5 en 50 s (avec signature)
+
+`clip5b.html` = `clip5.html` avec « +10 banques », le site zexpert-courtage.com et le QR code sous le numéro sur l'écran
+« Appelle Vincent ! », le site sur la carte finale (QR code retiré de la carte). Pour tenir en 50 s, la phrase « 01 montage sur mesure »
+passe de 4 à 2 mesures (animations accélérées) et la carte finale perd sa dernière mesure ; la musique démarre 2 mesures plus tard
+(le drop reste à 36,53 s). Durée : 46,96 s + 3 s de signature = 49,96 s.
+
+```bash
+cd src
+./outro5b.sh                     # -> ../MAQUETTE-v5-50s-signature.mp4 (et ../MAQUETTE-v5-50s-sans-signature.mp4)
+```
