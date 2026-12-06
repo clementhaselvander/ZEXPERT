@@ -11,6 +11,7 @@ import numpy as np
 
 RUSH, SPOT, OUT, CMP = sys.argv[1:5]
 SIG_S = float(sys.argv[5]) if len(sys.argv) > 5 else 6
+RAW = len(sys.argv) > 7 and sys.argv[7] == "raw"   # sans étalonnage (fait au recollage)
 ZMAX = float(sys.argv[6]) if len(sys.argv) > 6 else 1.10
 W, H, FPS = 1920, 1080, 30
 S_FIRST, S_LAST = 493, 618                  # images du plan dans le spot
@@ -157,7 +158,8 @@ print("étalonnage : ", len(src_px), "pixels")
 
 def finish(im):
     im = cv2.resize(im, (W, H), interpolation=cv2.INTER_LANCZOS4)
-    im = np.dstack([cv2.LUT(im[..., c], LUTS[c]) for c in range(3)])
+    if not RAW:
+        im = np.dstack([cv2.LUT(im[..., c], LUTS[c]) for c in range(3)])
     blur = cv2.GaussianBlur(im, (0, 0), 1.2)
     return cv2.addWeighted(im, 1.35, blur, -0.35, 0)        # léger renfort de netteté
 
