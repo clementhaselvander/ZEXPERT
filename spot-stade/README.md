@@ -287,3 +287,15 @@ cd src
 ./fond13.sh                      # fond vidéo -> fond13.mp4
 ./outro13.sh                     # -> ../MAQUETTE-v13-nancy-50s-signature.mp4 (et la version 47 s sans signature)
 ```
+
+### Version 7 en 50 s (avec signature)
+
+`clip7b.html` = `clip7.html` avec « +10 banques », le site sous chaque numéro, le QR code retiré de la carte finale
+(il reste sur l'écran « Appelle Vincent »). Pour tenir en 50 s, l'ouverture (chantier + maison terminée, 6 mesures) est jouée
+1,5 fois plus vite (4 mesures, titres recalés sur les temps) et la carte finale perd sa dernière mesure ; la musique démarre
+2 mesures plus tard (drop à 36,53 s). Durée : 46,96 s + 3 s de signature = 49,96 s.
+
+```bash
+cd src
+./outro7b.sh                     # -> ../MAQUETTE-v7-50s-signature.mp4 (et ../MAQUETTE-v7-50s-sans-signature.mp4)
+```
