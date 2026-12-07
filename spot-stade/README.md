@@ -299,3 +299,8 @@ cd src
 cd src
 ./outro7b.sh                     # -> ../MAQUETTE-v7-50s-signature.mp4 (et ../MAQUETTE-v7-50s-sans-signature.mp4)
 ```
+
+### v7 50 s — correction du plan pochette (gratuit)
+- `src/fix7_pochette.sh` : remplace le plan qui buguait (pochette qui saute + camembert « escargot », temps v7 18,1–26,0 s) par les seules images propres du film : la pochette fermée au ralenti (~0,58x), puis l'image figée, avec un zoom avant lent sur tout le plan. Les images d'origine sont sauvegardées dans `src/frames7/orig/`.
+- À relancer après `prep7.sh`, puis `outro7b.sh` → `MAQUETTE-v7-50s-signature.mp4`.
+- Les essais Higgsfield (Seedance 2.0 Mini, `ESSAIS-pochette-V1-V2.mp4`) ne sont pas retenus.
